@@ -173,7 +173,7 @@ export function HomePage() {
         </div>
         <div id="inquiry" className="inquiry-grid" style={{ paddingTop: 80 }}>
           <div><span className="eyebrow">Konsultasi proyek</span><h2 className="section-title" style={{ fontSize: "clamp(34px, 4vw, 52px)" }}>Ceritakan kebutuhan proyek Anda.</h2><p className="section-copy" style={{ marginTop: 20 }}>Isi formulir berikut, lalu lanjutkan konsultasi melalui WhatsApp. Tidak ada kewajiban untuk langsung menggunakan layanan kami.</p></div>
-          <InquiryForm />   </form>
+          <InquiryForm />
         </div>
       </section>
     </main>
