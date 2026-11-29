@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0d0c;
-  --surface: #151916;
-  --surface-raised: #202620;
-  --text: #f2f4ed;
-  --muted: #929a91;
-  --line: rgba(242, 244, 237, 0.12);
-  --accent: #c7f36b;
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-raised: #eef0f3;
+  --text: #191b20;
+  --heading: #111318;
+  --muted: #666b75;
+  --line: rgba(25, 27, 32, .14);
+  --accent: #3157d5;
+  --accent-strong: #2445b5;
+  --accent-soft: #e9eeff;
+  --dark: #15171d;
+  --dark-muted: #b9bec8;
+  --dark-line: rgba(255, 255, 255, .16);
   --container: 1280px;
 }
 
@@ -111,7 +118,7 @@ button, input, textarea, select {
 }
 
 .button-primary:hover {
-  background: #d6ff85;
+  background: #2445b5;
 }
 
 .button-ghost:hover {
@@ -271,8 +278,8 @@ button, input, textarea, select {
 .showcase-preview {
   margin: 12px;
   min-height: 286px;
-  background: #dfe6d8;
-  color: #152016;
+  background: #e9edf5;
+  color: #171b27;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -302,7 +309,7 @@ button, input, textarea, select {
 
 .preview-card {
   min-height: 125px;
-  background: #c7f36b;
+  background: #3157d5;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -346,7 +353,7 @@ button, input, textarea, select {
 }
 
 .project-visual.tone-lime {
-  background: #c7f36b;
+  background: #3157d5;
   color: #11160d;
 }
 
@@ -356,7 +363,7 @@ button, input, textarea, select {
 }
 
 .project-visual.tone-ink {
-  background: #202a25;
+  background: #20232b;
   color: #e8eee1;
 }
 
@@ -485,7 +492,7 @@ button, input, textarea, select {
   grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
   gap: 56px;
   padding: clamp(28px, 5vw, 64px);
-  border: 1px solid rgba(199, 243, 107, .28);
+  border: 1px solid rgba(49, 87, 213, .25);
   background: linear-gradient(135deg, rgba(199, 243, 107, .08), rgba(21, 25, 22, .92) 55%);
 }
 
@@ -565,7 +572,7 @@ button, input, textarea, select {
   gap: 9px;
   margin-top: 26px;
   padding: 9px 12px;
-  border: 1px solid rgba(199, 243, 107, .28);
+  border: 1px solid rgba(49, 87, 213, .25);
   color: var(--accent);
   font: 10px var(--font-mono);
   letter-spacing: .08em;
@@ -576,7 +583,7 @@ button, input, textarea, select {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(199, 243, 107, .12);
+  box-shadow: 0 0 0 4px rgba(49, 87, 213, .12);
 }
 
 .hero-warranty-divider {
@@ -1111,405 +1118,217 @@ button, input, textarea, select {
   }
 }
 
-/* Artiq strict monochrome system: contrast-led editorial direction */
-:root {
-  --bg: #ffffff;
-  --surface: #f3f3f3;
-  --surface-raised: #e8e8e8;
-  --text: #111111;
-  --muted: #555555;
-  --line: rgba(17, 17, 17, .18);
-  --accent: #111111;
-  --heading: #080808;
-  --mono-black: #080808;
-  --mono-white: #ffffff;
-}
 
+
+/* Artiq design system — Swiss editorial / monochrome with restrained blue */
 html, body {
-  background: #fff;
-  color: #111;
-}
-
-body {
-  background: #fff;
-  color: #111;
+  background: var(--bg);
+  color: var(--text);
 }
 
 ::selection {
-  background: #111;
+  background: var(--accent);
   color: #fff;
 }
 
-/* White surfaces use strong black typography */
-#top, #services, #approach, #process, #inquiry, .footer,
-.page-hero, .detail-content {
-  background: #fff;
-  color: #111;
-  --line: rgba(17, 17, 17, .18);
-}
+body { line-height: 1.5; }
+.site-shell { background: var(--bg); }
+.eyebrow { color: var(--muted); }
+.eyebrow::before { background: var(--accent); }
+.display, .section-title, .page-hero h1, .detail-content h2 { color: var(--heading); }
+.accent, .service-arrow, .approach-index, .about-art-mark { color: var(--accent); }
 
-#top .hero-title, #services .section-title, #approach .section-title,
-#process .section-title, #inquiry .section-title,
-#top .showcase-note h2, #services .service-row h3,
-#approach .approach-item h3, #process .process-item h3,
-.footer-tagline, .page-hero h1, .detail-content h2 {
-  color: #080808;
-}
-
-#top .hero-aside p, #services .section-copy, #services .service-row p,
-#approach .approach-item p, #process .section-copy, #process .process-item p,
-#inquiry .section-copy, .footer-tagline, .detail-content p {
-  color: #555;
-}
-
-#top .eyebrow, #services .eyebrow, #approach .eyebrow,
-#process .eyebrow, #inquiry .eyebrow {
-  color: #444;
-}
-
-#top .eyebrow::before, #services .eyebrow::before,
-#approach .eyebrow::before, #process .eyebrow::before,
-#inquiry .eyebrow::before {
-  background: #111;
-}
-
-#top .accent, #services .accent, #approach .accent,
-#process .accent, #inquiry .accent {
-  color: #111;
-}
-
-#top .button-primary, #services .button-primary,
-#approach .button-primary, #process .button-primary,
-#inquiry .button-primary {
-  background: #111;
+.button-primary {
+  background: var(--accent);
   color: #fff;
-  border-color: #111;
+  border-color: var(--accent);
+}
+.button-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+.button-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-#top .button-primary:hover, #services .button-primary:hover,
-#approach .button-primary:hover, #process .button-primary:hover,
-#inquiry .button-primary:hover {
-  background: #333;
+.nav-wrap { color: var(--heading); }
+.nav-wrap.scrolled {
+  background: rgba(247, 247, 245, .94);
+  border-color: var(--line);
+  backdrop-filter: blur(16px);
+}
+.brand-mark { color: var(--accent); }
+.nav-links { color: #454a54; }
+.nav-links a:hover, .footer-col a:hover { color: var(--accent); }
+.menu-toggle { color: var(--heading); border-color: var(--line); }
+.mobile-menu {
+  background: var(--surface);
+  color: var(--heading);
+  border-color: var(--line);
 }
 
-#top .button-ghost, #services .button-ghost,
-#approach .button-ghost, #process .button-ghost,
-#inquiry .button-ghost {
-  color: #111;
-  border-color: rgba(17, 17, 17, .35);
-}
+.hero { background: var(--bg); }
+.hero-title { color: var(--heading); }
+.hero-aside p, .section-copy, .service-row p,
+.approach-item p, .process-item p, .about-copy p,
+.faq-item p, .detail-content p { color: var(--muted); }
 
-#top .button-ghost:hover, #services .button-ghost:hover,
-#approach .button-ghost:hover, #process .button-ghost:hover,
-#inquiry .button-ghost:hover {
-  background: #111;
+.hero-warranty-badge {
+  color: var(--accent);
+  border-color: rgba(49, 87, 213, .25);
+  background: rgba(49, 87, 213, .045);
+}
+.warranty-pulse {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(49, 87, 213, .12);
+}
+.hero-warranty-divider { color: #8a8e97; }
+
+.hero-showcase {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.showcase-note { color: var(--heading); }
+.showcase-note h2 { color: var(--heading); }
+.showcase-preview {
+  background: #e9edf5;
+  color: #171b27;
+}
+.preview-card {
+  background: var(--accent);
   color: #fff;
-  border-color: #111;
 }
+.preview-card strong { color: #fff; }
 
-/* Black surfaces use white typography */
-#work, #warranty, #about, #faq, .cta-panel {
-  background: #080808;
-  color: #fff;
-  box-shadow: 0 0 0 100vmax #080808;
+#work, #about {
+  background: #f0f1f3;
+  color: var(--text);
+  box-shadow: 0 0 0 100vmax #f0f1f3;
   clip-path: inset(0 -100vmax);
-  --line: rgba(255, 255, 255, .2);
+  --line: rgba(25, 27, 32, .14);
 }
+#services, #approach, #process, #faq, #contact {
+  background: var(--bg);
+  color: var(--text);
+}
+#work .section-title, #services .section-title, #approach .section-title,
+#process .section-title, #faq .section-title, #about .about-copy h2,
+#inquiry .section-title, .page-hero h1 {
+  color: var(--heading);
+}
+#work .section-copy, #services .section-copy, #approach .section-copy,
+#process .section-copy, #faq .section-copy, #about .about-copy p,
+#inquiry .section-copy { color: var(--muted); }
 
-#work .section-title, #warranty .warranty-title,
-#about .about-copy h2, #faq .section-title,
-#work .project-visual h3, #faq .faq-item summary,
-.cta-panel h2 {
+.project-visual {
+  border-color: rgba(25, 27, 32, .12);
+}
+.project-visual.tone-blueprint {
+  background: #dfe6f7;
+  color: #18213b;
+}
+.project-visual.tone-stone {
+  background: #e3e4e2;
+  color: #202226;
+}
+.project-visual.tone-ink {
+  background: #20232b;
+  color: #f7f7f5;
+}
+.project-visual-inner { border-color: currentColor; }
+.project-meta { color: var(--heading); }
+.project-meta small { color: var(--muted); }
+
+.service-list, .service-row, .approach-grid, .approach-item,
+.process-list, .faq-list, .faq-item { border-color: var(--line); }
+.service-row h3, .approach-item h3, .process-item h3,
+.faq-item summary { color: var(--heading); }
+.service-arrow, .approach-index { color: var(--accent); }
+.approach-grid { background: var(--surface); }
+
+#warranty .warranty-panel {
+  background: var(--dark);
+  border: 1px solid #30343e;
   color: #fff;
 }
-
-#work .section-copy, #warranty .warranty-description,
-#warranty .warranty-footnote, #about .about-copy p,
-#faq .faq-item p, .cta-panel p, #work .project-meta small {
-  color: #c5c5c5;
+#warranty .eyebrow { color: #c9d2f5; }
+#warranty .eyebrow::before { background: #8da5ff; }
+#warranty .warranty-title { color: #fff; }
+#warranty .warranty-description,
+#warranty .warranty-footnote { color: var(--dark-muted); }
+#warranty .warranty-side { border-color: var(--dark-line); }
+#warranty .warranty-number,
+#warranty .warranty-check { color: #9bb0ff; }
+#warranty .hero-warranty-badge {
+  color: #e0e6ff;
+  border-color: var(--dark-line);
 }
-
-#work .eyebrow, #warranty .eyebrow, #about .eyebrow,
-#faq .eyebrow, .cta-panel .eyebrow {
-  color: #d0d0d0;
-}
-
-#work .eyebrow::before, #warranty .eyebrow::before,
-#about .eyebrow::before, #faq .eyebrow::before,
-.cta-panel .eyebrow::before {
-  background: #fff;
-}
-
-#work .accent, #warranty .accent, #about .accent,
-#faq .accent {
-  color: #fff;
-}
-
-#work .project-visual {
-  border-color: rgba(255, 255, 255, .2);
-}
-
-#work .project-visual.tone-lime, #work .project-visual.tone-papaya,
-#work .project-visual.tone-stone {
-  background: #f1f1f1;
-  color: #111;
-}
-
-#work .project-visual.tone-ink {
-  background: #222;
-  color: #fff;
-}
-
-#work .project-visual-inner {
-  border-color: currentColor;
-}
-
-#work .project-meta small {
-  color: #aaa;
-}
-
-#about .approach-grid {
-  background: #111;
-  border-color: rgba(255, 255, 255, .2);
-}
-
-#about .approach-item {
-  border-color: rgba(255, 255, 255, .2);
-}
-
-#about .approach-index, #about .about-art-mark {
-  color: #fff;
+#warranty .warranty-pulse {
+  background: #9bb0ff;
+  box-shadow: 0 0 0 4px rgba(155, 176, 255, .12);
 }
 
 #about .about-art {
-  background: #171717;
-  border-color: rgba(255, 255, 255, .2);
+  background: #e2e5eb;
+  border-color: var(--line);
+  color: var(--heading);
 }
+#about .about-art-mark { color: var(--accent); }
 
-#warranty .warranty-panel {
-  background: #111;
-  border: 1px solid rgba(255, 255, 255, .25);
-}
-
-#warranty .warranty-side {
-  border-color: rgba(255, 255, 255, .2);
-}
-
-#warranty .warranty-number, #warranty .warranty-check {
-  color: #fff;
-}
-
-#warranty .hero-warranty-badge {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .3);
-}
-
-#warranty .warranty-pulse {
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, .12);
-}
-
-#services .service-arrow {
-  color: #111;
-}
-
-#faq .faq-list, #faq .faq-item {
-  border-color: rgba(255, 255, 255, .2);
-}
+#faq .faq-item summary { color: var(--heading); }
+#faq .faq-item p { color: var(--muted); }
 
 .cta-panel {
-  background: #080808;
+  background: var(--dark);
   color: #fff;
 }
-
-.cta-panel .eyebrow {
-  color: #ccc !important;
-}
-
+.cta-panel h2 { color: #fff; }
+.cta-panel .eyebrow { color: #d8deef !important; }
+.cta-panel .eyebrow::before { background: #9bb0ff; }
+.cta-panel p { color: var(--dark-muted); }
 .cta-panel .button {
   background: #fff;
-  color: #080808;
+  color: var(--dark);
   border-color: #fff;
 }
+.cta-panel .button:hover { background: #e9eeff; }
 
-.cta-panel .button:hover {
-  background: #ddd;
-}
+.footer { color: var(--heading); }
+.footer-tagline { color: var(--heading); }
+.footer-col h4, .footer-bottom { color: var(--muted); }
+.footer-bottom { border-color: var(--line); }
 
-/* Navigation follows the surface beneath it */
-.nav-wrap.scrolled {
-  background: rgba(255, 255, 255, .94);
-  border-color: rgba(17, 17, 17, .14);
-}
+.page-hero, .detail-content { color: var(--text); }
+.detail-content h2 { color: var(--heading); }
+.detail-content p { color: var(--muted); }
 
-.nav-wrap.scrolled .brand, .nav-wrap.scrolled .nav-links {
-  color: #111;
-}
-
-.nav-wrap.scrolled .brand-mark {
-  color: #111;
-}
-
-.nav-wrap.scrolled .nav-links a:hover {
-  color: #555;
-}
-
-.brand-mark {
-  color: #111;
-}
-
-.nav-links {
-  color: #333;
-}
-
-.nav-links a:hover, .footer-col a:hover {
-  color: #000;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.menu-toggle {
-  color: #111;
-  border-color: rgba(17, 17, 17, .25);
-}
-
-.mobile-menu {
-  background: #fff;
-  color: #111;
-  border-color: rgba(17, 17, 17, .18);
-}
-
-/* Preview cards and inquiry controls stay strictly grayscale */
-.hero-showcase {
-  background: #f3f3f3;
-  border-color: rgba(17, 17, 17, .2);
-}
-
-.showcase-note h2 {
-  color: #111;
-}
-
-.showcase-preview {
-  background: #e8e8e8;
-  color: #111;
-}
-
-.preview-card {
-  background: #111;
-  color: #fff;
-}
-
-#inquiry .form-field {
-  color: #111;
-}
-
-#inquiry .form-field input, #inquiry .form-field textarea,
+#inquiry .form-field { color: var(--heading); }
+#inquiry .form-field input,
+#inquiry .form-field textarea,
 #inquiry .form-field select {
-  background: #fff;
-  color: #111;
-  border-color: rgba(17, 17, 17, .28);
+  background: var(--surface);
+  color: var(--heading);
+  border-color: #c9cbd1;
 }
-
 #inquiry .form-field input::placeholder,
-#inquiry .form-field textarea::placeholder {
-  color: #666;
-}
-
-#inquiry .form-field input:focus, #inquiry .form-field textarea:focus,
-#inquiry .form-field select:focus {
-  border-color: #111;
-}
-
-#inquiry .form-feedback {
-  color: #222;
-}
-
-.footer {
-  background: #fff;
-  color: #111;
-}
-
-.footer-col h4, .footer-bottom {
-  color: #555;
-}
-
-.footer-bottom {
-  border-color: rgba(17, 17, 17, .18);
-}
+#inquiry .form-field textarea::placeholder { color: #777d88; }
+#inquiry .form-field input:focus,
+#inquiry .form-field textarea:focus,
+#inquiry .form-field select:focus { border-color: var(--accent); }
+#inquiry .form-feedback { color: var(--accent-strong); }
 
 @media (max-width: 680px) {
-  .nav-wrap.scrolled {
-    background: rgba(255, 255, 255, .97);
-  }
-
-  #work, #warranty, #about, #faq, .cta-panel {
-    box-shadow: 0 0 0 100vmax #080808;
+  #work, #about {
+    box-shadow: 0 0 0 100vmax #f0f1f3;
   }
 }
 
-/* Surface-level tokens: inherited utility classes follow section contrast. */
-#top, #services, #approach, #process, #inquiry, .footer,
-.page-hero, .detail-content {
-  --text: #111;
-  --heading: #080808;
-  --muted: #555;
-  --accent: #111;
-  --line: rgba(17, 17, 17, .18);
-  color: var(--text);
-}
-
-#work, #warranty, #about, #faq, .cta-panel {
-  --text: #fff;
-  --heading: #fff;
-  --muted: #c5c5c5;
-  --accent: #fff;
-  --line: rgba(255, 255, 255, .2);
-  color: var(--text);
-}
-
-#work .project-meta small,
-#work .project-meta p,
-#work .project-meta svg { color: #c5c5c5; }
-
-.project-visual.tone-lime,
-.project-visual.tone-papaya,
-.project-visual.tone-stone {
-  background: #ededed;
-  color: #111;
-}
-
-.project-visual.tone-ink { background: #222; color: #fff; }
-
-#top .hero-warranty-badge {
-  color: #222;
-  border-color: rgba(17, 17, 17, .25);
-}
-#top .warranty-pulse {
-  background: #111;
-  box-shadow: 0 0 0 4px rgba(17, 17, 17, .1);
-}
-#top .hero-warranty-divider { color: #666; }
-
-#contact .cta-panel {
-  --text: #fff;
-  --heading: #fff;
-  --muted: #c5c5c5;
-  --accent: #fff;
-}
-#contact > .cta-panel .eyebrow { color: #ddd !important; }
-#contact > .cta-panel .eyebrow::before { background: #fff; }
-#contact > .cta-panel p { color: #c5c5c5; }
-#contact > .cta-panel .button {
-  background: #fff;
-  color: #080808;
-  border-color: #fff;
-}
-#contact > .cta-panel .button:hover { background: #ddd; color: #080808; }
-
-#approach .approach-item p { color: #555; }
-
-@media (prefers-contrast: more) {
-  #top, #services, #approach, #process, #inquiry, .footer,
-  .page-hero, .detail-content { --muted: #333; }
-  #work, #warranty, #about, #faq, .cta-panel { --muted: #e5e5e5; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
