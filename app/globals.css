@@ -196,3 +196,19 @@ button, input, textarea, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.inquiry-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 60px; }
+.form-field { display: grid; gap: 9px; color: var(--text); font-size: 12px; }
+.form-field input, .form-field textarea, .form-field select {
+  width: 100%; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--surface); color: var(--text); padding: 15px 14px;
+  outline: none; font-size: 13px; transition: border-color .18s ease;
+}
+.form-field input::placeholder, .form-field textarea::placeholder { color: #697168; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); }
+.form-field textarea { resize: vertical; min-height: 120px; }
+.form-feedback { margin: 0; color: var(--accent); font-size: 12px; line-height: 1.6; }
+.brand-mark svg { width: 100%; height: 100%; }
+@media (max-width: 680px) {
+  .inquiry-grid { grid-template-columns: 1fr; gap: 30px; }
+}
