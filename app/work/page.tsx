@@ -8,6 +8,15 @@ import { projects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Portofolio",
   description: "Lihat pilihan proyek dan konsep digital Artiq.",
+  alternates: {
+    canonical: "/work",
+  },
+  openGraph: {
+    title: "Portofolio — Artiq",
+    description: "Lihat pilihan proyek dan konsep digital Artiq.",
+    url: "/work",
+    type: "website",
+  },
 };
 
 export default function WorkPage() {
