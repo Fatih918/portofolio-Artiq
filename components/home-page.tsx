@@ -32,7 +32,7 @@ const faqs = [
   ["How does a project start?", "We begin with a conversation about your business, goals, requirements, and constraints. From there, we can define a suitable scope and next steps."],
   ["How long does development take?", "Timelines depend on scope, content readiness, integrations, and feedback cycles. A timeline is proposed after the requirements are understood."],
   ["How much does a website cost?", "Pricing depends on the deliverables and complexity. Share your requirements and we can discuss an appropriate scope."],
-  ["Does every website include a warranty?", "Website projects delivered by Artiq include a 30-calendar-day warranty that starts on the handover date."],
+  ["Does every website include a warranty?", "Website projects delivered by Artiq include a 30-calendar-day warranty that starts on the officially recorded client handover date."],
   ["What does the 30-day warranty cover?", "The warranty covers bugs caused by Artiq's implementation, agreed functionality that does not work as specified, and reasonable minor content or presentation revisions. Requests must remain within the original project scope."],
   ["Are new features or major redesigns included?", "No. New features, additional pages or workflows, major redesigns, third-party service outages, and issues caused by changes made by others are outside the warranty. These can be scoped separately."],
   ["What happens after the warranty ends?", "After the 30-day period, ongoing maintenance and improvements can be arranged separately."],
