@@ -16,7 +16,7 @@ Apply the relevant guidance from Anthropic's `frontend-design` skill:
 - Ground visual decisions in Artiq's audience and the actual services being offered.
 - Prefer specific, useful copy over decorative marketing language.
 - Avoid generic all-caps eyebrow labels and decorative numbering for non-sequential content.
-- Keep one memorable visual focus and use the established dark, lime-accented brand system with restraint.
+- Keep one memorable visual focus. Use the established warm off-white and white surfaces, charcoal typography, slate secondary text, and restrained cobalt-blue accents consistently.
 - Preserve responsive behavior, visible focus states, and reduced-motion support.
 
 ## Stack
