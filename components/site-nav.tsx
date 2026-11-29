@@ -40,9 +40,9 @@ export function SiteNav() {
         </div>
       </div>
       {open && (
-        <nav className="mobile-menu" aria-label="Mobile navigation">
+        <nav className="mobile-menu" aria-label="Navigasi seluler">
           {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
-          <Link href="/#contact" onClick={() => setOpen(false)}>Discuss Your Project ↗</Link>
+          <Link href="/#contact" onClick={() => setOpen(false)}>Konsultasi Proyek ↗</Link>
         </nav>
       )}
     </header>
