@@ -13,7 +13,7 @@ export function SiteFooter() {
         <div className="footer-col">
           <h4>Jelajahi</h4>
           <Link href="/work">Portofolio</Link>
-          <Link href="/#services">Services</Link>
+          <Link href="/#services">Layanan</Link>
           <Link href="/#process">Proses pengerjaan</Link>
           <Link href="/#about">Tentang Artiq</Link>
         </div>
