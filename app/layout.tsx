@@ -20,19 +20,38 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const siteUrl = "https://artiq-studio.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Artiq — Solusi Digital untuk Bisnis Anda.",
+    default: "Artiq — Solusi Digital untuk Bisnis Anda",
     template: "%s — Artiq",
   },
   description:
     "Artiq adalah studio digital independen yang membuat website dan solusi digital sesuai kebutuhan bisnis Indonesia.",
+  alternates: {
+    canonical: "/",
+  },
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Artiq — Solusi Digital untuk Bisnis Anda.",
+    title: "Artiq — Solusi Digital untuk Bisnis Anda",
     description:
       "Website dan solusi digital yang membantu bisnis Indonesia berkembang.",
+    url: siteUrl,
+    siteName: "Artiq",
+    locale: "id_ID",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Artiq — Solusi Digital untuk Bisnis Anda",
+    description:
+      "Website dan solusi digital yang membantu bisnis Indonesia berkembang.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
