@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 
@@ -165,7 +165,7 @@ export function HomePage() {
           <div><span className="eyebrow" style={{ color: "#35442a" }}>Have a project in mind?</span><h2>Let&apos;s build something meaningful.</h2><p>Tell us what you&apos;re planning. We&apos;ll help you turn it into a purposeful digital solution.</p></div>
           <a className="button" href="#inquiry">Start a conversation <ArrowUpRight size={16} /></a>
         </div>
-        <div id="inquiry" style={{ display: "grid", gridTemplateColumns: "minmax(0, .8fr) minmax(0, 1.2fr)", gap: 60, paddingTop: 80 }}>
+        <div id="inquiry" className="inquiry-grid" style={{ paddingTop: 80 }}>
           <div><span className="eyebrow">Project inquiry</span><h2 className="section-title" style={{ fontSize: "clamp(34px, 4vw, 52px)" }}>Tell us a little about your project.</h2><p className="section-copy" style={{ marginTop: 20 }}>Complete the form and continue the conversation through WhatsApp. No commitment required.</p></div>
           <form onSubmit={handleSubmit} style={{ display: "grid", gap: 18 }}>
             <label className="form-field">Full name<input name="name" required placeholder="Your name" /></label>
