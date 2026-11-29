@@ -19,8 +19,8 @@ export function SiteFooter() {
         <div className="footer-col">
           <h4>Start a conversation</h4>
           <a href="/#contact">Project inquiry <ArrowUpRight size={13} /></a>
-          <a href="mailto:hello@artiq.studio">hello@artiq.studio</a>
-          <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href="/#contact">Contact form ↗</a>
+          <span className="muted" style={{ display: "block", marginTop: 14, fontSize: 12 }}>Social links to be configured</span>
         </div>
       </div>
       <div className="footer-bottom">
