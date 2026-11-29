@@ -208,6 +208,10 @@ button, input, textarea, select {
   color: var(--surface);
 }
 
+.nav-wrap.scrolled .brand-mark {
+  color: var(--accent-soft);
+}
+
 .nav-wrap.scrolled .nav-links {
   color: var(--dark-muted);
 }
@@ -339,6 +343,7 @@ button, input, textarea, select {
 
 .preview-card {
   min-height: 125px;
+  color: #ffffff;
   background: #3157d5;
   padding: 16px;
   display: flex;
@@ -556,6 +561,10 @@ button, input, textarea, select {
   color: var(--dark-muted);
 }
 
+.warranty-panel .eyebrow::before {
+  background: var(--accent-soft);
+}
+
 .warranty-includes {
   color: var(--surface);
 }
@@ -584,7 +593,7 @@ button, input, textarea, select {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .warranty-number strong {
@@ -611,7 +620,7 @@ button, input, textarea, select {
 
 .warranty-check {
   margin-right: 9px;
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .warranty-footnote {
