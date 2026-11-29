@@ -108,7 +108,7 @@ export function HomePage() {
               <div className="preview-top"><span>DESAIN / PENGEMBANGAN</span><span>01 — 03</span></div>
             </div>
             <div className="showcase-preview">
-              <div className="preview-top"><span>ARTIQ / STUDIO DIGITAL</span><span>STUDIO INDEPENDEN</span></div>
+              <div className="preview-top"><span>Artiq / Studio digital</span><span>STUDIO INDEPENDEN</span></div>
               <div className="preview-main">
                 <h3>Wujudkan langkah bisnis berikutnya.</h3>
                 <div className="preview-card"><span>PENGALAMAN PILIHAN</span><strong>Dirancang untuk<br />bisnis Anda.</strong><span>PELAJARI LEBIH LANJUT ↗</span></div>
@@ -204,9 +204,9 @@ export function HomePage() {
           <div><span className="eyebrow">Konsultasi proyek</span><h2 className="section-title" style={{ fontSize: "clamp(34px, 4vw, 52px)" }}>Ceritakan kebutuhan proyek Anda.</h2><p className="section-copy" style={{ marginTop: 20 }}>Isi formulir berikut, lalu lanjutkan konsultasi melalui WhatsApp. Tidak ada kewajiban untuk langsung menggunakan layanan kami.</p></div>
           <form onSubmit={handleSubmit} style={{ display: "grid", gap: 18 }}>
             <label className="form-field">Nama lengkap<input name="name" required placeholder="Nama Anda" /></label>
-            <label className="form-field">Alamat email<input name="email" type="email" required placeholder="you@company.com" /></label>
+            <label className="form-field">Alamat email<input name="email" type="email" required placeholder="nama@bisnisanda.com" /></label>
             <label className="form-field">Nama bisnis<input name="business" required placeholder="Nama usaha atau perusahaan Anda" /></label>
-            <label className="form-field">Layanan yang dibutuhkan<select name="service" required defaultValue=""><option value="" disabled>Pilih layanan</option><option>Landing Page</option><option>Company Profile</option><option>Custom Web Application</option><option>Dashboard & Admin Panel</option><option>Belum yakin</option></select></label>
+            <label className="form-field">Layanan yang dibutuhkan<select name="service" required defaultValue=""><option value="" disabled>Pilih layanan</option><option>Halaman Promosi</option><option>Profil Perusahaan</option><option>Aplikasi Web Kustom</option><option>Dasbor & Panel Admin</option><option>Belum yakin</option></select></label>
             <label className="form-field">Ceritakan kebutuhan proyek<textarea name="description" required rows={4} placeholder="Website atau aplikasi seperti apa yang ingin Anda buat?" /></label>
             <button className="button button-primary" type="submit">Lanjutkan ke WhatsApp <ArrowUpRight size={15} /></button>
             {formState === "ready" && <p role="status" className="form-feedback">WhatsApp terbuka dengan ringkasan konsultasi Anda. Kirim pesan tersebut untuk menyelesaikan permintaan konsultasi.</p>}
