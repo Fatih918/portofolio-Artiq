@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -127,14 +128,14 @@ export function HomePage() {
         <div className="work-grid">
           {projects.slice(0, 2).map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.08} className="project-card">
-              <a href={`/work/${project.slug}`}>
+              <Link href={`/work/${project.slug}`}>
                 <ProjectVisual tone={project.tone} name={project.name} category={project.category} />
                 <div className="project-meta"><p>{project.name}<br /><small>{project.kind} · {project.category}</small></p><ArrowUpRight size={18} /></div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>
-        <div style={{ marginTop: 38 }}><a className="button button-ghost" href="/work">View all projects <ArrowUpRight size={15} /></a></div>
+        <div style={{ marginTop: 38 }}><Link className="button button-ghost" href="/work">View all projects <ArrowUpRight size={15} /></Link></div>
       </section>
 
       <section className="section" id="services">
