@@ -10,7 +10,7 @@ export type Project = {
   solution: string;
   role: string;
   year: string;
-  tone: "papaya" | "stone" | "ink";
+  tone: "blueprint" | "stone" | "ink";
   featured?: boolean;
 };
 
