@@ -14,7 +14,7 @@ A conversion-oriented portfolio website for Artiq, an independent digital studio
 
 ## Current implementation
 
-- Responsive homepage with hero, selected work, services, studio approach, process, about, FAQ, and inquiry sections.
+- Responsive homepage with hero, selected work, services, studio approach, 30-day website warranty, handover process, about, FAQ, and inquiry sections.
 - Portfolio listing at `/work`.
 - Dynamic project case studies at `/work/[slug]`.
 - Reusable typed project data in `lib/projects.ts`.
@@ -41,6 +41,22 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+
+## 30-day website warranty
+
+Website projects delivered by Artiq include a 30-calendar-day warranty starting on the officially recorded client handover date.
+
+Covered within the original project scope:
+- Bugs caused by Artiq's implementation.
+- Agreed functionality that does not work as specified.
+- Reasonable minor content or presentation revisions.
+
+Not covered:
+- New features, additional functionality, or major redesigns.
+- Outages or failures caused by third-party hosting, domains, APIs, or other services outside Artiq's implementation.
+- Issues caused by modifications made by parties other than Artiq.
+
+Requests are assessed against the agreed project scope. Work outside the warranty can be scoped separately. The warranty is not an uptime guarantee.
 
 ## Content integrity
 

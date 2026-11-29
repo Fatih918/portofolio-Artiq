@@ -105,7 +105,33 @@ button, input, textarea, select { font: inherit; }
 .approach-item p { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .approach-index { color: var(--accent); font: 11px var(--font-mono); }
 
-.process-list { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+.warranty-section { padding-top: 24px; }
+.warranty-panel {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
+  gap: 56px; padding: clamp(28px, 5vw, 64px);
+  border: 1px solid rgba(199, 243, 107, .28);
+  background: linear-gradient(135deg, rgba(199, 243, 107, .08), rgba(21, 25, 22, .92) 55%);
+}
+.warranty-main { display: flex; flex-direction: column; align-items: flex-start; }
+.warranty-title { max-width: 720px; margin: 30px 0 18px; font-size: clamp(42px, 6vw, 76px); line-height: .96; }
+.warranty-description { max-width: 610px; margin: 0 0 28px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.warranty-side { display: flex; flex-direction: column; justify-content: center; padding-left: 36px; border-left: 1px solid var(--line); }
+.warranty-number { display: flex; align-items: baseline; gap: 12px; color: var(--accent); }
+.warranty-number strong { font: 600 clamp(76px, 9vw, 112px)/.85 var(--font-display); letter-spacing: -.09em; }
+.warranty-number span, .warranty-side-label { font: 11px var(--font-mono); letter-spacing: .12em; }
+.warranty-side-label { margin-top: 12px; color: var(--muted); }
+.warranty-includes { display: grid; gap: 13px; margin-top: 36px; font-size: 12px; }
+.warranty-check { margin-right: 9px; color: var(--accent); }
+.warranty-footnote { margin: 24px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.hero-warranty-badge {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 26px;
+  padding: 9px 12px; border: 1px solid rgba(199, 243, 107, .28);
+  color: var(--accent); font: 10px var(--font-mono); letter-spacing: .08em;
+}
+.warranty-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(199, 243, 107, .12); }
+.hero-warranty-divider { color: var(--muted); }
+
+.process-list { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
 .process-item { padding: 26px 18px 0 0; position: relative; }
 .process-item::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .process-item span { color: var(--muted); font: 11px var(--font-mono); }
@@ -153,6 +179,9 @@ button, input, textarea, select { font: inherit; }
   .hero-aside { max-width: 520px; }
   .hero-showcase { grid-template-columns: .8fr 1.2fr; }
   .about-grid { gap: 40px; }
+  .warranty-panel { grid-template-columns: 1fr; gap: 36px; }
+  .warranty-side { padding: 30px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .process-list { grid-template-columns: repeat(3, 1fr); row-gap: 34px; }
 }
 @media (max-width: 680px) {
   .container { width: calc(100% - 40px); }
@@ -181,6 +210,10 @@ button, input, textarea, select { font: inherit; }
   .approach-item { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); }
   .approach-item:last-child { border-bottom: 0; }
   .process-list { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line); margin-left: 4px; }
+  .hero-warranty-badge { flex-wrap: wrap; font-size: 9px; }
+  .warranty-panel { padding: 26px 22px; }
+  .warranty-title { font-size: clamp(40px, 12vw, 58px); }
+  .warranty-number strong { font-size: 82px; }
   .process-item { padding: 0 0 30px 24px; }
   .process-item::before { top: 4px; left: -4px; }
   .process-item h3 { margin: 10px 0; }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
@@ -22,7 +23,7 @@ export default function WorkPage() {
         <section className="container" style={{ paddingBottom: 120 }}>
           <div className="work-grid">
             {projects.map((project) => (
-              <a className="project-card" href={`/work/${project.slug}`} key={project.slug}>
+              <Link className="project-card" href={`/work/${project.slug}`} key={project.slug}>
                 <div className={`project-visual tone-${project.tone}`}>
                   <div className="project-visual-inner">
                     <div className="preview-top"><span>{project.kind}</span><span>↗</span></div>
@@ -31,7 +32,7 @@ export default function WorkPage() {
                   </div>
                 </div>
                 <div className="project-meta"><p>{project.name}<br /><small>{project.kind} · {project.category}</small></p><ArrowUpRight size={18} /></div>
-              </a>
+              </Link>
             ))}
           </div>
         </section>
