@@ -8,10 +8,10 @@ import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 
 const services = [
-  ["01", "Landing Page", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
-  ["02", "Company Profile", "Website profesional yang menjelaskan identitas, layanan, dan keunggulan bisnis Anda."],
-  ["03", "Custom Web Application", "Aplikasi web yang dibuat sesuai kebutuhan dan alur kerja bisnis Anda."],
-  ["04", "Dashboard & Admin Panel", "Antarmuka untuk mengelola data, operasional, dan aktivitas bisnis dengan lebih teratur."],
+  ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
+  ["02", "Profil Perusahaan", "Website profesional yang menjelaskan identitas, layanan, dan keunggulan bisnis Anda."],
+  ["03", "Aplikasi Web Kustom", "Aplikasi web yang dibuat sesuai kebutuhan dan alur kerja bisnis Anda."],
+  ["04", "Dasbor & Panel Admin", "Antarmuka untuk mengelola data, operasional, dan aktivitas bisnis dengan lebih teratur."],
 ];
 
 const principles = [
@@ -89,7 +89,7 @@ export function HomePage() {
         <div className="hero-top">
           <div>
             <span className="eyebrow">Studio digital independen · Indonesia</span>
-            <div className="hero-warranty-badge"><span className="warranty-pulse" /> GARANSI WEBSITE 30 HARI <span className="hero-warranty-divider">/</span> DUKUNGAN SETELAH SERAH TERIMA</div>
+            <div className="hero-warranty-badge"><span className="warranty-pulse" /> Garansi website 30 hari <span className="hero-warranty-divider">/</span> Dukungan setelah serah terima</div>
             <h1 className="hero-title display">Kami membangun website dan solusi digital yang <span className="accent">membantu bisnis berkembang.</span></h1>
           </div>
           <div className="hero-aside">
@@ -160,7 +160,7 @@ export function HomePage() {
           <div className="warranty-panel">
             <div className="warranty-main">
               <span className="eyebrow">04 / Komitmen setelah serah terima</span>
-              <h2 className="warranty-title display">Kami tidak lepas tangan <span className="accent">setelah website diserahkan.</span></h2>
+              <h2 className="warranty-title display">Kami tetap bertanggung jawab setelah website diserahkan.</h2>
               <p className="warranty-description">Setiap website yang dibuat Artiq dilengkapi garansi 30 hari. Kami siap membantu memperbaiki kendala implementasi dan menangani revisi minor yang wajar sesuai ruang lingkup proyek.</p>
               <a className="button button-primary" href="#faq">Lihat cakupan garansi <ArrowUpRight size={15} /></a>
             </div>
@@ -180,7 +180,7 @@ export function HomePage() {
 
       <section className="container section" id="process">
         <Reveal><div className="section-heading"><div><span className="eyebrow">05 / Alur pengerjaan</span><h2 className="section-title">Dari ide menjadi solusi digital.</h2></div><p className="section-copy">Proses yang transparan membantu menyamakan ekspektasi dan memastikan setiap tahap memiliki tujuan yang jelas.</p></div></Reveal>
-        <div className="process-list">{steps.map(([number, title, description]) => <article className="process-item" key={number}><span>{number} / STEP</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+        <div className="process-list">{steps.map(([number, title, description]) => <article className="process-item" key={number}><span>{number} / Tahap</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
 
       <section className="container section" id="about">
