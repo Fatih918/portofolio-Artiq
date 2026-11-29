@@ -197,7 +197,7 @@ export function HomePage() {
 
       <section className="container section" id="contact">
         <div className="cta-panel">
-          <div><span className="eyebrow" style={{ color: "#35442a" }}>Punya rencana membuat website?</span><h2>Mari wujudkan solusi digital yang tepat.</h2><p>Ceritakan rencana Anda. Kami akan membantu mewujudkannya menjadi solusi digital yang sesuai kebutuhan.</p></div>
+          <div><span className="eyebrow">Punya rencana membuat website?</span><h2>Mari wujudkan solusi digital yang tepat.</h2><p>Ceritakan rencana Anda. Kami akan membantu mewujudkannya menjadi solusi digital yang sesuai kebutuhan.</p></div>
           <a className="button" href="#inquiry">Mulai Konsultasi <ArrowUpRight size={16} /></a>
         </div>
         <div id="inquiry" className="inquiry-grid" style={{ paddingTop: 80 }}>
