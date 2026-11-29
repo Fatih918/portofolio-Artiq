@@ -68,7 +68,7 @@ export function HomePage() {
       `Service: ${data.get("service")}`,
       `Project: ${data.get("description")}`,
     ].join("\n");
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\\D/g, "");
+    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^0-9]/g, "");
     if (!whatsappNumber) {
       setFormState("missing-contact");
       return;
