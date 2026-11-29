@@ -10,7 +10,7 @@ export type Project = {
   solution: string;
   role: string;
   year: string;
-  tone: "lime" | "stone" | "ink";
+  tone: "papaya" | "stone" | "ink";
   featured?: boolean;
 };
 
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     solution: "Website profil perusahaan dengan susunan layanan yang jelas, cerita proyek, dan jalur konsultasi langsung.",
     role: "Konsep, UI/UX, Frontend",
     year: "2026",
-    tone: "lime",
+    tone: "papaya",
     featured: true,
   },
   {
