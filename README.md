@@ -44,7 +44,7 @@ npm run build
 
 ## 30-day website warranty
 
-Website projects delivered by Artiq include a 30-calendar-day warranty starting on the client handover date.
+Website projects delivered by Artiq include a 30-calendar-day warranty starting on the officially recorded client handover date.
 
 Covered within the original project scope:
 - Bugs caused by Artiq's implementation.
