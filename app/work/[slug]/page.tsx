@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <SiteNav />
-      <main className="site-shell">
+      <main id="main-content" className="site-shell">
         <section className="container page-hero">
           <Link href="/work" className="eyebrow"><ArrowLeft size={13} /> Kembali ke portofolio</Link>
           <div className={`project-detail-hero project-visual tone-${project.tone}`} style={{ marginTop: 40 }}>

@@ -14,7 +14,7 @@ export default function WorkPage() {
   return (
     <>
       <SiteNav />
-      <main className="site-shell">
+      <main id="main-content" className="site-shell">
         <section className="container page-hero">
           <span className="eyebrow">Portofolio / Karya pilihan</span>
           <h1>Ide yang diwujudkan menjadi pengalaman digital.</h1>

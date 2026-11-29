@@ -42,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable}`}>
+        <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
         {children}
       </body>
     </html>
