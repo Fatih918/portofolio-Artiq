@@ -40,13 +40,20 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 button, input, textarea, select {
   font: inherit;
 }
 
 ::selection {
   background: var(--accent);
-  color: #10140d;
+  color: #ffffff;
 }
 
 .site-shell {
@@ -113,7 +120,7 @@ button, input, textarea, select {
 
 .button-primary {
   background: var(--accent);
-  color: #11160d;
+  color: #ffffff;
   border-color: var(--accent);
 }
 
@@ -157,8 +164,8 @@ button, input, textarea, select {
 }
 
 .nav-wrap.scrolled {
-  background: rgba(11, 13, 12, .88);
-  border-color: var(--line);
+  background: rgba(21, 23, 29, .94);
+  border-color: var(--dark-line);
   backdrop-filter: blur(16px);
 }
 
@@ -189,12 +196,35 @@ button, input, textarea, select {
   display: flex;
   align-items: center;
   gap: 34px;
-  color: #c1c7bd;
+  color: var(--muted);
   font-size: 12px;
 }
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+.nav-wrap.scrolled .brand {
+  color: var(--surface);
+}
+
+.nav-wrap.scrolled .nav-links {
+  color: var(--dark-muted);
+}
+
+.nav-wrap.scrolled .nav-links a:hover {
+  color: var(--accent-soft);
+}
+
+.nav-wrap.scrolled .menu-toggle {
+  color: var(--surface);
+  border-color: var(--dark-line);
+}
+
+.nav-wrap.scrolled .mobile-menu {
+  color: var(--surface);
+  background: var(--dark);
+  border-color: var(--dark-line);
 }
 
 .nav-actions {
@@ -352,19 +382,28 @@ button, input, textarea, select {
   border: 1px solid var(--line);
 }
 
-.project-visual.tone-lime {
-  background: #3157d5;
-  color: #11160d;
+.project-visual.tone-blueprint {
+  background: var(--accent-soft);
+  color: #1b2a64;
+}
+
+.project-visual .eyebrow {
+  color: currentColor;
+  opacity: .78;
+}
+
+.project-visual .eyebrow::before {
+  background: currentColor;
 }
 
 .project-visual.tone-stone {
-  background: #d8d9d1;
-  color: #20231f;
+  background: var(--surface-raised);
+  color: var(--text);
 }
 
 .project-visual.tone-ink {
-  background: #20232b;
-  color: #e8eee1;
+  background: var(--dark);
+  color: var(--bg);
 }
 
 .project-visual-inner {
@@ -493,7 +532,8 @@ button, input, textarea, select {
   gap: 56px;
   padding: clamp(28px, 5vw, 64px);
   border: 1px solid rgba(49, 87, 213, .25);
-  background: linear-gradient(135deg, rgba(199, 243, 107, .08), rgba(21, 25, 22, .92) 55%);
+  background: linear-gradient(135deg, rgba(49, 87, 213, .16), var(--dark) 55%);
+  color: var(--surface);
 }
 
 .warranty-main {
@@ -507,6 +547,21 @@ button, input, textarea, select {
   margin: 30px 0 18px;
   font-size: clamp(42px, 6vw, 76px);
   line-height: .96;
+}
+
+.warranty-panel .eyebrow,
+.warranty-description,
+.warranty-side-label,
+.warranty-footnote {
+  color: var(--dark-muted);
+}
+
+.warranty-includes {
+  color: var(--surface);
+}
+
+.warranty-side {
+  border-color: var(--dark-line);
 }
 
 .warranty-description {
@@ -698,7 +753,7 @@ button, input, textarea, select {
 
 .cta-panel {
   background: var(--accent);
-  color: #11160d;
+  color: #ffffff;
   padding: clamp(32px, 7vw, 84px);
   display: grid;
   grid-template-columns: 1fr auto;
@@ -713,6 +768,14 @@ button, input, textarea, select {
   letter-spacing: -.08em;
 }
 
+.cta-panel .eyebrow {
+  color: rgba(255, 255, 255, .84);
+}
+
+.cta-panel .eyebrow::before {
+  background: #ffffff;
+}
+
 .cta-panel p {
   max-width: 420px;
   font-size: 14px;
@@ -720,10 +783,15 @@ button, input, textarea, select {
 }
 
 .cta-panel .button {
-  background: #11160d;
-  color: var(--text);
-  border-color: #11160d;
+  background: var(--dark);
+  color: #ffffff;
+  border-color: var(--dark);
   white-space: nowrap;
+}
+
+.cta-panel .button:hover {
+  background: #252a35;
+  border-color: #252a35;
 }
 
 .footer {
@@ -1021,6 +1089,11 @@ button, input, textarea, select {
     gap: 30px;
   }
 
+  .inquiry-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .about-art {
     min-height: 280px;
   }
@@ -1092,6 +1165,13 @@ button, input, textarea, select {
 
 .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
   border-color: var(--accent);
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-field select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .form-field textarea {
