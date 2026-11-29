@@ -24,6 +24,7 @@ const steps = [
   ["03", "Design", "Shape the experience and interface around real user needs."],
   ["04", "Development", "Build, integrate, test, and refine the product."],
   ["05", "Launch", "Deploy the experience and hand over the finished product."],
+  ["06", "Handover & Support", "Walk through the delivered website and begin the 30-day warranty period."],
 ];
 
 const faqs = [
@@ -31,7 +32,10 @@ const faqs = [
   ["How does a project start?", "We begin with a conversation about your business, goals, requirements, and constraints. From there, we can define a suitable scope and next steps."],
   ["How long does development take?", "Timelines depend on scope, content readiness, integrations, and feedback cycles. A timeline is proposed after the requirements are understood."],
   ["How much does a website cost?", "Pricing depends on the deliverables and complexity. Share your requirements and we can discuss an appropriate scope."],
-  ["Do you provide maintenance?", "Maintenance and ongoing improvements can be discussed as part of the project handover or a separate arrangement."],
+  ["Does every website include a warranty?", "Website projects delivered by Artiq include a 30-calendar-day warranty that starts on the handover date."],
+  ["What does the 30-day warranty cover?", "The warranty covers bugs caused by Artiq's implementation, agreed functionality that does not work as specified, and reasonable minor content or presentation revisions. Requests must remain within the original project scope."],
+  ["Are new features or major redesigns included?", "No. New features, additional pages or workflows, major redesigns, third-party service outages, and issues caused by changes made by others are outside the warranty. These can be scoped separately."],
+  ["What happens after the warranty ends?", "After the 30-day period, ongoing maintenance and improvements can be arranged separately."],
 ];
 
 function ProjectVisual({ tone, name, category }: { tone: string; name: string; category: string }) {
@@ -83,10 +87,11 @@ export function HomePage() {
         <div className="hero-top">
           <div>
             <span className="eyebrow">Independent digital studio · Indonesia</span>
+            <div className="hero-warranty-badge"><span className="warranty-pulse" /> 30-DAY WEBSITE WARRANTY <span className="hero-warranty-divider">/</span> SUPPORT AFTER HANDOVER</div>
             <h1 className="hero-title display">We build digital experiences that <span className="accent">move businesses forward.</span></h1>
           </div>
           <div className="hero-aside">
-            <p>Purposeful websites and digital solutions for businesses ready to grow. From a sharper online presence to tools built around the way you work.</p>
+            <p>Purposeful websites and digital solutions for businesses ready to grow. From a sharper online presence to tools built around the way you work—with support that continues after handover.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">Discuss Your Project <ArrowUpRight size={15} /></a>
               <a className="button button-ghost" href="#work">Explore Our Work <ArrowDown size={15} /></a>
@@ -148,20 +153,43 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="container section warranty-section" id="warranty">
+        <Reveal>
+          <div className="warranty-panel">
+            <div className="warranty-main">
+              <span className="eyebrow">04 / After-handover commitment</span>
+              <h2 className="warranty-title display">We don&apos;t disappear <span className="accent">after delivery.</span></h2>
+              <p className="warranty-description">Every website project delivered by Artiq comes with a 30-day warranty. We stay available to address implementation issues and reasonable minor revisions within the agreed project scope.</p>
+              <a className="button button-primary" href="#faq">Explore warranty coverage <ArrowUpRight size={15} /></a>
+            </div>
+            <div className="warranty-side">
+              <div className="warranty-number"><strong>30</strong><span>DAYS</span></div>
+              <span className="warranty-side-label">FROM CLIENT HANDOVER</span>
+              <div className="warranty-includes">
+                <span><span className="warranty-check">✓</span> Implementation bug fixes</span>
+                <span><span className="warranty-check">✓</span> Agreed-functionality fixes</span>
+                <span><span className="warranty-check">✓</span> Reasonable minor revisions</span>
+              </div>
+              <p className="warranty-footnote">New features and major redesigns are scoped separately. See the FAQ for coverage details.</p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <section className="container section" id="process">
-        <Reveal><div className="section-heading"><div><span className="eyebrow">04 / How we work</span><h2 className="section-title">From idea to digital product.</h2></div><p className="section-copy">A transparent process keeps expectations aligned and gives each stage a clear purpose.</p></div></Reveal>
+        <Reveal><div className="section-heading"><div><span className="eyebrow">05 / How we work</span><h2 className="section-title">From idea to digital product.</h2></div><p className="section-copy">A transparent process keeps expectations aligned and gives each stage a clear purpose.</p></div></Reveal>
         <div className="process-list">{steps.map(([number, title, description]) => <article className="process-item" key={number}><span>{number} / STEP</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
 
       <section className="container section" id="about">
         <div className="about-grid">
           <Reveal><div className="about-art"><span className="eyebrow">About the studio</span><div className="about-art-mark"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M80 8 151 145H9L80 8Z" stroke="currentColor" strokeWidth="3"/><path d="M51 105h58M62 80h36" stroke="currentColor" strokeWidth="3"/><path d="m80 8 30 56" stroke="currentColor" strokeWidth="3"/></svg></div><span className="preview-top">ARTIQ / DIGITAL STUDIO</span></div></Reveal>
-          <Reveal delay={0.08}><div className="about-copy"><span className="eyebrow">05 / About Artiq</span><h2>Thoughtful design. Practical engineering. Clear outcomes.</h2><p>Artiq is an independent digital studio focused on creating websites and web-based tools that serve a real purpose. We bring design and development together to help businesses communicate clearly, serve customers better, and improve the way work gets done.</p><p>Every project starts with understanding the problem. The solution should fit the business—not the other way around.</p></div></Reveal>
+          <Reveal delay={0.08}><div className="about-copy"><span className="eyebrow">06 / About Artiq</span><h2>Thoughtful design. Practical engineering. Clear outcomes.</h2><p>Artiq is an independent digital studio focused on creating websites and web-based tools that serve a real purpose. We bring design and development together to help businesses communicate clearly, serve customers better, and improve the way work gets done.</p><p>Every project starts with understanding the problem. The solution should fit the business—not the other way around.</p></div></Reveal>
         </div>
       </section>
 
       <section className="container section" id="faq">
-        <Reveal><div className="section-heading"><div><span className="eyebrow">06 / Common questions</span><h2 className="section-title">A few things worth knowing.</h2></div><p className="section-copy">Still have a question? Start a conversation and tell us what you have in mind.</p></div></Reveal>
+        <Reveal><div className="section-heading"><div><span className="eyebrow">07 / Common questions</span><h2 className="section-title">A few things worth knowing.</h2></div><p className="section-copy">Still have a question? Start a conversation and tell us what you have in mind.</p></div></Reveal>
         <div className="faq-list">{faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<Plus size={18} /></summary><p>{answer}</p></details>)}</div>
       </section>
 
