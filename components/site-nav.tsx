@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -28,10 +29,10 @@ export function SiteNav() {
       <div className="container nav-inner">
         <Brand />
         <nav className="nav-links" aria-label="Main navigation">
-          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+          {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </nav>
         <div className="nav-actions">
-          <a className="button button-primary" href="/#contact">Discuss Your Project <ArrowUpRight size={15} /></a>
+          <Link className="button button-primary" href="/#contact">Discuss Your Project <ArrowUpRight size={15} /></Link>
           <button className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -39,8 +40,8 @@ export function SiteNav() {
       </div>
       {open && (
         <nav className="mobile-menu" aria-label="Mobile navigation">
-          {links.map((link) => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>)}
-          <a href="/#contact" onClick={() => setOpen(false)}>Discuss Your Project ↗</a>
+          {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
+          <Link href="/#contact" onClick={() => setOpen(false)}>Discuss Your Project ↗</Link>
         </nav>
       )}
     </header>
