@@ -22,16 +22,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Artiq — Digital Solutions, Built with Purpose.",
+    default: "Artiq — Solusi Digital untuk Bisnis Anda.",
     template: "%s — Artiq",
   },
   description:
-    "Artiq is an independent digital studio building purposeful websites and custom digital solutions for growing businesses.",
+    "Artiq adalah studio digital independen yang membuat website dan solusi digital sesuai kebutuhan bisnis Indonesia.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Artiq — Digital Solutions, Built with Purpose.",
     description:
-      "Purposeful websites and digital solutions for businesses ready to grow.",
+      "Website dan solusi digital yang membantu bisnis Indonesia berkembang.",
     type: "website",
   },
 };
@@ -40,7 +40,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body className={`${manrope.variable} ${inter.variable} ${geistMono.variable}`}>
         {children}
       </body>
