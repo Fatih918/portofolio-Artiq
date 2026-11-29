@@ -148,7 +148,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="container section">
+      <section className="container section" id="approach">
         <Reveal><div className="section-heading"><div><span className="eyebrow">03 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
         <div className="approach-grid">
           {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">Prinsip</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
