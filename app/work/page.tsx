@@ -17,7 +17,7 @@ export default function WorkPage() {
       <main className="site-shell">
         <section className="container page-hero">
           <span className="eyebrow">Portofolio / Karya pilihan</span>
-          <h1>Ide yang diwujudkan menjadi <span className="accent">pengalaman digital.</span></h1>
+          <h1>Ide yang diwujudkan menjadi pengalaman digital.</h1>
           <p className="section-copy">Pilihan proyek dan konsep yang menunjukkan perpaduan desain terarah dan pengembangan yang fungsional.</p>
         </section>
         <section className="container" style={{ paddingBottom: 120 }}>
