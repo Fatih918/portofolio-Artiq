@@ -49,7 +49,7 @@ export const projects: Project[] = [
     summary: "Halaman peluncuran produk dengan satu tujuan konversi yang jelas.",
     problem: "Kampanye perlu menjelaskan manfaat produk dengan cepat dan mengarahkan pengunjung pada satu tindakan.",
     solution: "Halaman promosi dengan alur cerita yang kuat, keunggulan produk, dan jalur tindakan yang ringkas.",
-    role: "Concept, UI/UX, Frontend",
+    role: "Konsep, UI/UX, Frontend",
     year: "2026",
     tone: "ink",
   },
