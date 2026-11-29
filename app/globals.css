@@ -391,3 +391,85 @@ body { background: #fff; color: #111; }
     box-shadow: 0 0 0 100vmax #080808;
   }
 }
+
+
+/* Contrast corrections: ensure inherited text tokens match each surface */
+#top, #services, #process, #contact, #inquiry, .footer, .page-hero, .detail-content {
+  --text: #111111;
+  --heading: #080808;
+  --muted: #555555;
+  --accent: #111111;
+  --line: rgba(17,17,17,.18);
+  color: #111111;
+}
+#work, #warranty, #about, #faq, .cta-panel {
+  --text: #ffffff;
+  --heading: #ffffff;
+  --muted: #c5c5c5;
+  --accent: #ffffff;
+  --line: rgba(255,255,255,.2);
+  color: #ffffff;
+}
+#work .muted, #warranty .muted, #about .muted, #faq .muted,
+.cta-panel .muted { color: #c5c5c5; }
+
+/* Header sits over the white hero before its scrolled state */
+.nav-wrap { color: #111111; }
+.nav-wrap .brand, .nav-wrap .nav-links { color: #111111; }
+.nav-wrap .brand-mark { color: #111111; }
+.nav-wrap .nav-links a:hover { color: #555555; }
+.nav-wrap .menu-toggle { color: #111111; border-color: rgba(17,17,17,.25); }
+.nav-wrap .nav-actions .button-primary {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+.nav-wrap.scrolled { background: rgba(255,255,255,.96); }
+.nav-wrap.scrolled .brand, .nav-wrap.scrolled .nav-links,
+.nav-wrap.scrolled .brand-mark { color: #111111; }
+
+/* Remove leftover colored project-preview variants on every route */
+.project-visual.tone-lime, .project-visual.tone-papaya,
+.project-visual.tone-stone {
+  background: #eeeeee;
+  color: #111111;
+}
+.project-visual.tone-ink {
+  background: #171717;
+  color: #ffffff;
+}
+.project-visual .eyebrow { color: currentColor; }
+.project-visual .eyebrow::before { background: currentColor; }
+
+/* Hero badge and CTA details must remain grayscale */
+#top .hero-warranty-badge {
+  color: #111111;
+  border-color: rgba(17,17,17,.28);
+}
+#top .warranty-pulse { background: #111111; box-shadow: 0 0 0 4px rgba(17,17,17,.1); }
+#top .hero-warranty-divider { color: #666666; }
+.cta-panel .eyebrow { color: #ffffff !important; }
+.cta-panel .eyebrow::before { background: #ffffff; }
+.cta-panel p { color: #d0d0d0; }
+.cta-panel .button { background: #ffffff; color: #080808; border-color: #ffffff; }
+.cta-panel .button:hover { background: #dedede; color: #080808; }
+
+/* Improve text hierarchy on dark sections without relying on scattered selectors */
+#work .section-title, #warranty .warranty-title,
+#about .about-copy h2, #faq .section-title { color: #ffffff; }
+#work .section-copy, #warranty .warranty-description,
+#warranty .warranty-footnote, #about .about-copy p,
+#faq .faq-item p, #work .project-meta small { color: #c5c5c5; }
+#work .eyebrow, #warranty .eyebrow, #about .eyebrow,
+#faq .eyebrow { color: #d0d0d0; }
+#faq .faq-item summary { color: #ffffff; }
+#about .approach-item h3, #about .approach-index { color: #ffffff; }
+
+/* Keep light-surface secondary copy readable */
+#top .hero-aside p, #services .section-copy, #services .service-row p,
+#process .section-copy, #process .process-item p,
+#contact .section-copy, #inquiry .section-copy,
+.footer-tagline, .detail-content p { color: #555555; }
+#services .service-row h3, #process .process-item h3,
+#contact .section-title, #inquiry .section-title,
+.footer-tagline, .detail-content h2 { color: #080808; }
