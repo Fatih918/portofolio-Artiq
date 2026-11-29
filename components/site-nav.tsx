@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand";
 
@@ -17,6 +17,8 @@ const links = [
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -24,6 +26,26 @@ export function SiteNav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    mobileMenuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+  }
 
   return (
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
@@ -34,15 +56,32 @@ export function SiteNav() {
         </nav>
         <div className="nav-actions">
           <Link className="button button-primary" href="/#contact">Konsultasi Proyek <ArrowUpRight size={15} /></Link>
-          <button className="menu-toggle" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
+          <button
+            ref={menuToggleRef}
+            className="menu-toggle"
+            type="button"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((current) => !current)}
+          >
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav id="mobile-navigation" className="mobile-menu" aria-label="Navigasi seluler">
-          {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
-          <Link href="/#contact" onClick={() => setOpen(false)}>Konsultasi Proyek ↗</Link>
+        <nav
+          ref={mobileMenuRef}
+          id="mobile-navigation"
+          className="mobile-menu"
+          aria-label="Navigasi seluler"
+        >
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} onClick={closeMenu}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/#contact" onClick={closeMenu}>Konsultasi Proyek ↗</Link>
         </nav>
       )}
     </header>
