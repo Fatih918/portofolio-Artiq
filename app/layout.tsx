@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Artiq adalah studio digital independen yang membuat website dan solusi digital sesuai kebutuhan bisnis Indonesia.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Artiq — Digital Solutions, Built with Purpose.",
+    title: "Artiq — Solusi Digital untuk Bisnis Anda.",
     description:
       "Website dan solusi digital yang membantu bisnis Indonesia berkembang.",
     type: "website",
