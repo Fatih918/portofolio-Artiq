@@ -34,13 +34,13 @@ export function SiteNav() {
         </nav>
         <div className="nav-actions">
           <Link className="button button-primary" href="/#contact">Konsultasi Proyek <ArrowUpRight size={15} /></Link>
-          <button className="menu-toggle" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button className="menu-toggle" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="mobile-menu" aria-label="Navigasi seluler">
+        <nav id="mobile-navigation" className="mobile-menu" aria-label="Navigasi seluler">
           {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
           <Link href="/#contact" onClick={() => setOpen(false)}>Konsultasi Proyek ↗</Link>
         </nav>
