@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   },
   description:
     "Artiq is an independent digital studio building purposeful websites and custom digital solutions for growing businesses.",
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Artiq — Digital Solutions, Built with Purpose.",
     description:
