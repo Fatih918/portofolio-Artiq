@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -15,9 +17,9 @@ export function BrandMark({ className = "" }: { className?: string }) {
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <a className="brand" href="/" aria-label="Artiq home">
+    <Link className="brand" href="/" aria-label="Artiq home">
       <span className="brand-mark"><BrandMark /></span>
       {!compact && <span>ARTIQ<span className="accent">.</span></span>}
-    </a>
+    </Link>
   );
 }
