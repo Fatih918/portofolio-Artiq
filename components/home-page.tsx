@@ -1,9 +1,7 @@
-"use client";
-
 import Link from "next/link";
 
-import { useState, type FormEvent } from "react";
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
+import { InquiryForm } from "@/components/inquiry-form";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 
@@ -56,35 +54,8 @@ function ProjectVisual({ tone, name, category }: { tone: string; name: string; c
 }
 
 export function HomePage() {
-  const [formState, setFormState] = useState<"idle" | "invalid" | "ready" | "missing-contact">("idle");
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) {
-      setFormState("invalid");
-      return;
-    }
-    const data = new FormData(form);
-    const summary = [
-      "Halo Artiq, saya ingin konsultasi mengenai proyek website.",
-      `Nama: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Nama bisnis: ${data.get("business")}`,
-      `Layanan: ${data.get("service")}`,
-      `Kebutuhan proyek: ${data.get("description")}`,
-    ].join("\n");
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^0-9]/g, "");
-    if (!whatsappNumber) {
-      setFormState("missing-contact");
-      return;
-    }
-    setFormState("ready");
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
-  }
-
   return (
-    <main className="site-shell">
+    <main id="main-content" className="site-shell">
       <section className="container hero" id="top">
         <div className="hero-top">
           <div>
@@ -202,17 +173,7 @@ export function HomePage() {
         </div>
         <div id="inquiry" className="inquiry-grid" style={{ paddingTop: 80 }}>
           <div><span className="eyebrow">Konsultasi proyek</span><h2 className="section-title" style={{ fontSize: "clamp(34px, 4vw, 52px)" }}>Ceritakan kebutuhan proyek Anda.</h2><p className="section-copy" style={{ marginTop: 20 }}>Isi formulir berikut, lalu lanjutkan konsultasi melalui WhatsApp. Tidak ada kewajiban untuk langsung menggunakan layanan kami.</p></div>
-          <form onSubmit={handleSubmit} style={{ display: "grid", gap: 18 }}>
-            <label className="form-field">Nama lengkap<input name="name" required placeholder="Nama Anda" /></label>
-            <label className="form-field">Alamat email<input name="email" type="email" required placeholder="nama@bisnisanda.com" /></label>
-            <label className="form-field">Nama bisnis<input name="business" required placeholder="Nama usaha atau perusahaan Anda" /></label>
-            <label className="form-field">Layanan yang dibutuhkan<select name="service" required defaultValue=""><option value="" disabled>Pilih layanan</option><option>Halaman Promosi</option><option>Profil Perusahaan</option><option>Aplikasi Web Kustom</option><option>Dasbor & Panel Admin</option><option>Belum yakin</option></select></label>
-            <label className="form-field">Ceritakan kebutuhan proyek<textarea name="description" required rows={4} placeholder="Website atau aplikasi seperti apa yang ingin Anda buat?" /></label>
-            <button className="button button-primary" type="submit">Lanjutkan ke WhatsApp <ArrowUpRight size={15} /></button>
-            {formState === "ready" && <p role="status" className="form-feedback">WhatsApp terbuka dengan ringkasan konsultasi Anda. Kirim pesan tersebut untuk menyelesaikan permintaan konsultasi.</p>}
-            {formState === "missing-contact" && <p role="alert" className="form-feedback">Nomor WhatsApp belum dikonfigurasi. Tambahkan NEXT_PUBLIC_WHATSAPP_NUMBER sebelum formulir konsultasi digunakan.</p>}
-            {formState === "invalid" && <p role="alert" className="form-feedback">Silakan lengkapi semua kolom yang wajib diisi.</p>}
-          </form>
+          <InquiryForm />   </form>
         </div>
       </section>
     </main>
