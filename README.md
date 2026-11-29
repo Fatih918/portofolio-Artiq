@@ -1,6 +1,6 @@
 # Artiq — Digital Studio
 
-**Digital Solutions, Built with Purpose.**
+**Solusi Digital, Dibuat dengan Tujuan.**
 
 A conversion-oriented portfolio website for Artiq, an independent digital studio serving growing businesses.
 
@@ -29,7 +29,7 @@ Apply the relevant guidance from Anthropic's `frontend-design` skill:
 
 ## Current implementation
 
-- Responsive homepage with hero, selected work, services, studio approach, 30-day website warranty, handover process, about, FAQ, and inquiry sections.
+- Responsive homepage with hero, selected work, services, studio approach, garansi website 30 hari, handover process, about, FAQ, and inquiry sections.
 - Portfolio listing at `/work`.
 - Dynamic project case studies at `/work/[slug]`.
 - Reusable typed project data in `lib/projects.ts`.
@@ -75,7 +75,7 @@ Requests are assessed against the agreed project scope. Work outside the warrant
 
 ## Content integrity
 
-The initial portfolio entries are explicitly labeled **Concept Project**. Replace or supplement them with real client projects only when verified project details and assets are available. Do not present concept work as client work.
+The initial portfolio entries are explicitly labeled **Proyek Konsep**. Replace or supplement them with real client projects only when verified project details and assets are available. Do not present concept work as client work.
 
 ## Before production
 
