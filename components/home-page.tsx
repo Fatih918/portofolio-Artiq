@@ -151,7 +151,7 @@ export function HomePage() {
       <section className="container section">
         <Reveal><div className="section-heading"><div><span className="eyebrow">03 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
         <div className="approach-grid">
-          {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">{number} / PRINCIPLE</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+          {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">{number} / Prinsip</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
         </div>
       </section>
 
@@ -185,7 +185,7 @@ export function HomePage() {
 
       <section className="container section" id="about">
         <div className="about-grid">
-          <Reveal><div className="about-art"><span className="eyebrow">About the studio</span><div className="about-art-mark"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M80 8 151 145H9L80 8Z" stroke="currentColor" strokeWidth="3"/><path d="M51 105h58M62 80h36" stroke="currentColor" strokeWidth="3"/><path d="m80 8 30 56" stroke="currentColor" strokeWidth="3"/></svg></div><span className="preview-top">ARTIQ / STUDIO DIGITAL</span></div></Reveal>
+          <Reveal><div className="about-art"><span className="eyebrow">Tentang studio</span><div className="about-art-mark"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M80 8 151 145H9L80 8Z" stroke="currentColor" strokeWidth="3"/><path d="M51 105h58M62 80h36" stroke="currentColor" strokeWidth="3"/><path d="m80 8 30 56" stroke="currentColor" strokeWidth="3"/></svg></div><span className="preview-top">ARTIQ / STUDIO DIGITAL</span></div></Reveal>
           <Reveal delay={0.08}><div className="about-copy"><span className="eyebrow">06 / Tentang Artiq</span><h2>Desain yang matang. Pengembangan yang tepat. Hasil yang jelas.</h2><p>Artiq adalah studio digital independen yang berfokus pada pembuatan website dan aplikasi web sesuai kebutuhan nyata. Kami memadukan desain dan pengembangan untuk membantu bisnis menyampaikan informasi dengan jelas, melayani pelanggan dengan lebih baik, dan meningkatkan efisiensi kerja.</p><p>Setiap proyek dimulai dengan memahami masalah. Solusinya harus menyesuaikan kebutuhan bisnis, bukan sebaliknya.</p></div></Reveal>
         </div>
       </section>
