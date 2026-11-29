@@ -247,95 +247,125 @@ button, input, textarea, select { font: inherit; }
 }
 
 
-/* Artiq visual refresh — papaya, burnt orange, and warm ivory */
+
+
+/* Artiq palette: papaya canvas + black editorial sections */
 :root {
   --bg: #f4bd98;
-  --surface: #fff8f1;
-  --surface-raised: #f8e4d5;
-  --text: #35251f;
-  --muted: #765e52;
-  --line: rgba(76, 48, 35, .18);
-  --accent: #c65b32;
-  --heading: #b94d28;
+  --surface: #11110f;
+  --surface-raised: #1b1b18;
+  --text: #171411;
+  --muted: #5b4b41;
+  --line: rgba(23, 20, 17, .2);
+  --accent: #d45d2e;
+  --heading: #171411;
   --papaya: #f4bd98;
-  --ivory: #fff8f1;
-  --ink: #35251f;
+  --black: #11110f;
+  --white: #fffaf4;
+  --orange: #d45d2e;
 }
-html, body { background: var(--bg); color: var(--text); }
+html, body { background: var(--papaya); color: var(--text); }
 body { font-family: var(--font-body), sans-serif; }
-::selection { background: var(--accent); color: var(--ivory); }
-.display, .hero-title, .section-title, .warranty-title, .about-copy h2,
-.page-hero h1, .project-detail-hero h1, .detail-content h2,
-.showcase-note h2, .project-visual h3, .service-row h3,
-.approach-item h3, .process-item h3, .faq-item summary,
-.cta-panel h2, .footer-tagline {
-  color: var(--heading);
-  font-family: var(--font-display), sans-serif;
-  font-weight: 650;
-  letter-spacing: -.045em;
+::selection { background: var(--orange); color: var(--white); }
+
+/* Light canvas: black typography, with orange used only as emphasis */
+.hero-title, .section-title, .page-hero h1, .about-copy h2,
+.process-item h3, .footer-tagline { color: var(--text); }
+.accent { color: var(--orange); }
+.eyebrow { color: #624b3d; }
+.eyebrow::before { background: var(--orange); }
+.section-copy, .hero-aside p, .service-row p, .approach-item p,
+.warranty-description, .warranty-footnote, .about-copy p,
+.faq-item p, .detail-content p { color: var(--muted); }
+.nav-wrap.scrolled { background: rgba(244,189,152,.94); border-color: rgba(23,20,17,.16); }
+.nav-links { color: #35271f; }
+.nav-links a:hover, .footer-col a:hover { color: var(--orange); }
+.brand-mark { color: var(--orange); }
+.button { border-color: rgba(23,20,17,.26); color: var(--text); }
+.button-primary { background: var(--orange); color: var(--white); border-color: var(--orange); }
+.button-primary:hover { background: #b94a22; }
+.button-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+/* Papaya remains the breathing space between dark sections */
+#top, #process, #inquiry { background: var(--papaya); color: var(--text); }
+#top .hero-title, #process .section-title, #inquiry .section-title { color: var(--text); }
+#top .hero-aside p, #process .section-copy, #inquiry .section-copy { color: var(--muted); }
+#top .hero-warranty-badge { color: var(--orange); border-color: rgba(212,93,46,.34); }
+#top .hero-warranty-divider { color: #765e50; }
+
+/* Black editorial sections */
+#work, #services, #warranty, #about, #faq {
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 0 0 100vmax var(--black);
+  clip-path: inset(0 -100vmax);
+  --line: rgba(255,250,244,.16);
 }
-.hero-title { line-height: .98; }
-.section-title { line-height: 1.04; }
-.accent { color: var(--heading); }
-.muted, .section-copy, .hero-aside p, .service-row p,
-.approach-item p, .warranty-description, .warranty-footnote,
-.about-copy p, .faq-item p, .detail-content p { color: var(--muted); }
-.eyebrow { color: #765345; }
-.eyebrow::before { background: var(--accent); }
-.button { border-radius: 5px; border-color: rgba(75, 43, 29, .24); }
-.button-primary { background: var(--accent); color: var(--ivory); border-color: var(--accent); }
-.button-primary:hover { background: #a94725; }
-.button-ghost { color: var(--text); }
-.button-ghost:hover, .nav-links a:hover, .footer-col a:hover { color: var(--accent); border-color: var(--accent); }
-.nav-wrap.scrolled { background: rgba(255, 248, 241, .92); border-color: var(--line); }
-.nav-links { color: #594238; }
-.brand-mark { color: var(--accent); }
-.menu-toggle { color: var(--text); border-color: var(--line); }
-.mobile-menu { background: var(--ivory); border-color: var(--line); }
-.hero-showcase { background: var(--ivory); border-color: rgba(76,48,35,.2); }
-.showcase-note h2 { color: var(--heading); }
-.showcase-preview { background: #f7dfcc; color: var(--ink); }
-.preview-card { background: var(--accent); color: var(--ivory); }
-.project-visual { border-color: rgba(76,48,35,.16); }
-.project-visual.tone-lime, .project-visual.tone-papaya { background: #f0ad82; color: #44291e; }
-.project-visual.tone-stone { background: #fff0e4; color: #44291e; }
-.project-visual.tone-ink { background: #493329; color: #fff2e8; }
-.project-meta small { color: #765e52; }
-.service-list, .service-row, .approach-grid, .faq-list, .faq-item { border-color: var(--line); }
-.service-arrow, .approach-index { color: var(--accent); }
-.approach-grid { background: rgba(255,248,241,.46); }
-.approach-item { border-color: var(--line); }
-.warranty-panel {
-  border: 1px solid rgba(198,91,50,.24);
-  background: linear-gradient(135deg, #fff8f1 0%, #f9dfcc 100%);
+#work .section-title, #services .section-title, #warranty .warranty-title,
+#about .about-copy h2, #faq .section-title,
+#work .project-visual h3, #services .service-row h3,
+#faq .faq-item summary, #warranty .warranty-number {
+  color: var(--white);
 }
-.warranty-number, .warranty-check { color: var(--accent); }
-.hero-warranty-badge { color: var(--accent); border-color: rgba(198,91,50,.3); }
-.warranty-pulse { background: var(--accent); box-shadow: 0 0 0 4px rgba(198,91,50,.13); }
-.process-list { border-color: var(--line); }
-.process-item::before { background: var(--accent); }
-.about-art { background: #f0ad82; border-color: rgba(76,48,35,.18); }
-.about-art-mark { color: var(--accent); }
-.cta-panel { background: var(--accent); color: var(--ivory); }
-.cta-panel h2 { color: var(--ivory); }
-.cta-panel p { color: rgba(255,248,241,.88); }
-.cta-panel .eyebrow { color: #ffe0cc !important; }
-.cta-panel .eyebrow::before { background: #ffe0cc; }
-.cta-panel .button { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
-.footer-col h4 { color: #765e52; }
-.footer-bottom { border-color: var(--line); color: var(--muted); }
-.form-field { color: var(--text); }
-.form-field input, .form-field textarea, .form-field select {
-  background: var(--ivory); color: var(--text); border-color: rgba(76,48,35,.24); border-radius: 5px;
+#work .section-copy, #services .section-copy, #about .about-copy p,
+#faq .faq-item p, #warranty .warranty-description,
+#warranty .warranty-footnote, #services .service-row p,
+#work .project-meta small { color: rgba(255,250,244,.68); }
+#work .eyebrow, #services .eyebrow, #warranty .eyebrow,
+#about .eyebrow, #faq .eyebrow { color: rgba(255,250,244,.68); }
+#work .accent, #services .accent, #warranty .accent,
+#about .accent, #faq .accent { color: var(--orange); }
+#work .project-visual { border-color: rgba(255,250,244,.16); }
+#work .project-visual.tone-lime, #work .project-visual.tone-papaya {
+  background: #f4bd98; color: #171411;
 }
-.form-field input::placeholder, .form-field textarea::placeholder { color: #9b8173; }
-.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); }
-.form-feedback { color: var(--accent); }
-@media (min-width: 681px) {
-  #work, #about { background: var(--ivory); box-shadow: 0 0 0 100vmax var(--ivory); clip-path: inset(0 -100vmax); }
-  #services, #faq { background: #f8e4d5; box-shadow: 0 0 0 100vmax #f8e4d5; clip-path: inset(0 -100vmax); }
+#work .project-visual.tone-stone { background: #f1e6dc; color: #171411; }
+#work .project-visual.tone-ink { background: #29231f; color: #fffaf4; }
+#services .service-list, #services .service-row, #about .approach-grid,
+#about .approach-item, #faq .faq-list, #faq .faq-item,
+#warranty .warranty-panel { border-color: rgba(255,250,244,.16); }
+#services .service-arrow, #about .approach-index,
+#warranty .warranty-number, #warranty .warranty-check { color: var(--orange); }
+#about .approach-grid { background: #171715; }
+#about .approach-item { border-color: rgba(255,250,244,.16); }
+#warranty .warranty-panel {
+  background: #171715;
+  border: 1px solid rgba(212,93,46,.34);
 }
+#warranty .warranty-side { border-color: rgba(255,250,244,.16); }
+#warranty .hero-warranty-badge { color: var(--orange); border-color: rgba(212,93,46,.34); }
+#warranty .warranty-pulse { background: var(--orange); box-shadow: 0 0 0 4px rgba(212,93,46,.14); }
+#about .about-art { background: #24201c; border-color: rgba(255,250,244,.16); }
+#about .about-art-mark { color: var(--orange); }
+
+/* Keep project previews and form fields legible across both canvases */
+.hero-showcase { background: #fff7ef; border-color: rgba(23,20,17,.18); }
+.showcase-note h2 { color: #171411; }
+.showcase-preview { background: #f1e2d5; color: #171411; }
+.preview-card { background: var(--orange); color: var(--white); }
+#inquiry .form-field { color: var(--text); }
+#inquiry .form-field input, #inquiry .form-field textarea, #inquiry .form-field select {
+  background: #fff8f1; color: #171411; border-color: rgba(23,20,17,.24);
+}
+#inquiry .form-field input::placeholder, #inquiry .form-field textarea::placeholder { color: #806b5d; }
+#inquiry .form-field input:focus, #inquiry .form-field textarea:focus,
+#inquiry .form-field select:focus { border-color: var(--orange); }
+#inquiry .form-feedback { color: #9f3f1e; }
+
+/* CTA is a dark closing panel, not a full orange block */
+.cta-panel { background: var(--black); color: var(--white); }
+.cta-panel h2 { color: var(--white); }
+.cta-panel p { color: rgba(255,250,244,.72); }
+.cta-panel .eyebrow { color: rgba(255,250,244,.7) !important; }
+.cta-panel .eyebrow::before { background: var(--orange); }
+.cta-panel .button { background: var(--orange); color: var(--white); border-color: var(--orange); }
+.footer { background: var(--papaya); color: var(--text); }
+.footer-tagline { color: var(--text); }
+.footer-col h4, .footer-bottom { color: #624f43; }
+.footer-bottom { border-color: rgba(23,20,17,.2); }
+
 @media (max-width: 680px) {
-  .nav-wrap.scrolled { background: rgba(255,248,241,.96); }
-  .approach-grid { background: rgba(255,248,241,.55); }
+  .nav-wrap.scrolled { background: rgba(244,189,152,.97); }
+  #work, #services, #warranty, #about, #faq { box-shadow: 0 0 0 100vmax var(--black); }
+  #about .approach-grid { background: #171715; }
 }
