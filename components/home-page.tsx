@@ -143,7 +143,7 @@ export function HomePage() {
         <div className="container">
           <Reveal><div className="section-heading"><div><span className="eyebrow">02 / Layanan kami</span><h2 className="section-title">Solusi digital untuk kebutuhan bisnis.</h2></div><p className="section-copy">Solusi yang tepat berawal dari memahami masalah. Kami membantu menentukan kebutuhan sebelum memilih teknologi.</p></div></Reveal>
           <div className="service-list">
-            {services.map(([number, title, description]) => <div className="service-row" key={number}><span className="service-number">{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight className="service-arrow" size={20} /></div>)}
+            {services.map(([number, title, description]) => <div className="service-row" key={number}><h3>{title}</h3><p>{description}</p><ArrowUpRight className="service-arrow" size={20} /></div>)}
           </div>
         </div>
       </section>
@@ -151,7 +151,7 @@ export function HomePage() {
       <section className="container section">
         <Reveal><div className="section-heading"><div><span className="eyebrow">03 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
         <div className="approach-grid">
-          {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">{number} / Prinsip</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+          {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">Prinsip</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
         </div>
       </section>
 
