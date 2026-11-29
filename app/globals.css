@@ -91,7 +91,7 @@ button, input, textarea, select { font: inherit; }
 .project-meta small { color: var(--muted); font: 10px var(--font-mono); }
 
 .service-list { border-top: 1px solid var(--line); }
-.service-row { display: grid; grid-template-columns: 70px 1fr 1fr 36px; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding .2s ease; }
+.service-row { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(0, 1fr) 36px; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding .2s ease; }
 .service-row:hover { padding-inline: 12px; }
 .service-number { color: var(--muted); font: 11px var(--font-mono); }
 .service-row h3 { margin: 0; font: 500 clamp(22px, 2.7vw, 34px)/1.1 var(--font-display); letter-spacing: -.05em; }
@@ -99,7 +99,7 @@ button, input, textarea, select { font: inherit; }
 .service-arrow { color: var(--accent); }
 
 .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
-.approach-item { min-height: 245px; padding: 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
+.approach-item { min-height: 245px; padding: 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; }
 .approach-item:last-child { border-right: 0; }
 .approach-item h3 { margin: 0; font: 500 25px/1.1 var(--font-display); letter-spacing: -.05em; }
 .approach-item p { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
@@ -204,8 +204,8 @@ button, input, textarea, select { font: inherit; }
   .work-grid { grid-template-columns: 1fr; gap: 34px; }
   .project-card:nth-child(2) { margin-top: 0; }
   .project-visual { min-height: 300px; }
-  .service-row { grid-template-columns: 32px 1fr 24px; gap: 12px; padding: 23px 0; }
-  .service-row p { grid-column: 2 / 3; }
+  .service-row { grid-template-columns: 1fr 24px; gap: 12px; padding: 23px 0; }
+  .service-row p { grid-column: 1 / 2; }
   .approach-grid { grid-template-columns: 1fr; }
   .approach-item { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); }
   .approach-item:last-child { border-bottom: 0; }
