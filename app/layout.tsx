@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -41,7 +41,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body className={`${manrope.variable} ${inter.variable} ${geistMono.variable}`}>
+      <body className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable}`}>
         {children}
       </body>
     </html>
