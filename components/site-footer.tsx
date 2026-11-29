@@ -8,25 +8,25 @@ export function SiteFooter() {
       <div className="footer-top">
         <div>
           <Brand />
-          <p className="footer-tagline">Digital solutions,<br />built with purpose.</p>
+          <p className="footer-tagline">Solusi digital,<br />dibuat dengan tujuan.</p>
         </div>
         <div className="footer-col">
-          <h4>Explore</h4>
-          <Link href="/work">Selected work</Link>
-          <Link href="/#services">Services</Link>
-          <Link href="/#process">Our process</Link>
-          <Link href="/#about">About Artiq</Link>
+          <h4>Jelajahi</h4>
+          <Link href="/work">Portofolio</Link>
+          <Link href="/#services">Layanan</Link>
+          <Link href="/#process">Proses pengerjaan</Link>
+          <Link href="/#about">Tentang Artiq</Link>
         </div>
         <div className="footer-col">
-          <h4>Start a conversation</h4>
-          <Link href="/#contact">Project inquiry <ArrowUpRight size={13} /></Link>
-          <Link href="/#contact">Contact form ↗</Link>
-          <span className="muted" style={{ display: "block", marginTop: 14, fontSize: 12 }}>Social links to be configured</span>
+          <h4>Mulai konsultasi</h4>
+          <Link href="/#contact">Konsultasi proyek <ArrowUpRight size={13} /></Link>
+          <Link href="/#contact">Formulir konsultasi ↗</Link>
+          <span className="muted" style={{ display: "block", marginTop: 14, fontSize: 12 }}>Tautan media sosial akan ditambahkan</span>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Artiq Studio</span>
-        <span>Independent digital studio · Indonesia</span>
+        <span>Studio digital independen · Indonesia</span>
       </div>
     </footer>
   );

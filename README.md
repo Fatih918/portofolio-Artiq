@@ -1,8 +1,23 @@
 # Artiq — Digital Studio
 
-**Digital Solutions, Built with Purpose.**
+**Solusi Digital, Dibuat dengan Tujuan.**
 
 A conversion-oriented portfolio website for Artiq, an independent digital studio serving growing businesses.
+
+## Audience and language
+
+Artiq's primary audience is Indonesian business owners, UMKM, and local companies. All customer-facing website copy must use clear, natural Bahasa Indonesia. Keep English only for established technical terms, product names, and project names where translation would reduce clarity.
+
+Use a professional, approachable tone. Explain services and technical concepts in language that prospective clients can understand without a technical background. Do not publish English-only navigation, calls to action, forms, FAQs, or warranty explanations.
+
+## Design principles
+
+Apply the relevant guidance from Anthropic's `frontend-design` skill:
+- Ground visual decisions in Artiq's audience and the actual services being offered.
+- Prefer specific, useful copy over decorative marketing language.
+- Avoid generic all-caps eyebrow labels and decorative numbering for non-sequential content.
+- Keep one memorable visual focus and use the established dark, lime-accented brand system with restraint.
+- Preserve responsive behavior, visible focus states, and reduced-motion support.
 
 ## Stack
 
@@ -14,7 +29,7 @@ A conversion-oriented portfolio website for Artiq, an independent digital studio
 
 ## Current implementation
 
-- Responsive homepage with hero, selected work, services, studio approach, 30-day website warranty, handover process, about, FAQ, and inquiry sections.
+- Responsive homepage with hero, selected work, services, studio approach, garansi website 30 hari, handover process, about, FAQ, and inquiry sections.
 - Portfolio listing at `/work`.
 - Dynamic project case studies at `/work/[slug]`.
 - Reusable typed project data in `lib/projects.ts`.
@@ -60,7 +75,7 @@ Requests are assessed against the agreed project scope. Work outside the warrant
 
 ## Content integrity
 
-The initial portfolio entries are explicitly labeled **Concept Project**. Replace or supplement them with real client projects only when verified project details and assets are available. Do not present concept work as client work.
+The initial portfolio entries are explicitly labeled **Proyek Konsep**. Replace or supplement them with real client projects only when verified project details and assets are available. Do not present concept work as client work.
 
 ## Before production
 

@@ -6,8 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Selected Work",
-  description: "Explore Artiq's selected digital projects and concept studies.",
+  title: "Portofolio",
+  description: "Lihat pilihan proyek dan konsep digital Artiq.",
 };
 
 export default function WorkPage() {
@@ -16,9 +16,9 @@ export default function WorkPage() {
       <SiteNav />
       <main className="site-shell">
         <section className="container page-hero">
-          <span className="eyebrow">Portfolio / Selected work</span>
-          <h1>Ideas shaped into <span className="accent">digital experiences.</span></h1>
-          <p className="section-copy">A selection of projects and concept studies exploring purposeful design and practical engineering.</p>
+          <span className="eyebrow">Portofolio / Karya pilihan</span>
+          <h1>Ide yang diwujudkan menjadi pengalaman digital.</h1>
+          <p className="section-copy">Pilihan proyek dan konsep yang menunjukkan perpaduan desain terarah dan pengembangan yang fungsional.</p>
         </section>
         <section className="container" style={{ paddingBottom: 120 }}>
           <div className="work-grid">
