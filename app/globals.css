@@ -586,7 +586,7 @@ button, input, textarea, select {
   flex-direction: column;
   justify-content: center;
   padding-left: 36px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--dark-line);
 }
 
 .warranty-number {
@@ -929,7 +929,7 @@ button, input, textarea, select {
   .warranty-side {
     padding: 30px 0 0;
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--dark-line);
   }
 
   .process-list {
