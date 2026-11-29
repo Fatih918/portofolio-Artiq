@@ -1119,7 +1119,7 @@ button, input, textarea, select {
 
   .inquiry-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 30px;
   }
 
   .about-art {
@@ -1219,12 +1219,7 @@ button, input, textarea, select {
   height: 100%;
 }
 
-@media (max-width: 680px) {
-  .inquiry-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
+
 
 
 
@@ -1437,6 +1432,4 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+
