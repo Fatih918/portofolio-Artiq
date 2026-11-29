@@ -1446,3 +1446,70 @@ body {
     box-shadow: 0 0 0 100vmax #080808;
   }
 }
+
+/* Surface-level tokens: inherited utility classes follow section contrast. */
+#top, #services, #approach, #process, #inquiry, .footer,
+.page-hero, .detail-content {
+  --text: #111;
+  --heading: #080808;
+  --muted: #555;
+  --accent: #111;
+  --line: rgba(17, 17, 17, .18);
+  color: var(--text);
+}
+
+#work, #warranty, #about, #faq, .cta-panel {
+  --text: #fff;
+  --heading: #fff;
+  --muted: #c5c5c5;
+  --accent: #fff;
+  --line: rgba(255, 255, 255, .2);
+  color: var(--text);
+}
+
+#work .project-meta small,
+#work .project-meta p,
+#work .project-meta svg { color: #c5c5c5; }
+
+.project-visual.tone-lime,
+.project-visual.tone-papaya,
+.project-visual.tone-stone {
+  background: #ededed;
+  color: #111;
+}
+
+.project-visual.tone-ink { background: #222; color: #fff; }
+
+#top .hero-warranty-badge {
+  color: #222;
+  border-color: rgba(17, 17, 17, .25);
+}
+#top .warranty-pulse {
+  background: #111;
+  box-shadow: 0 0 0 4px rgba(17, 17, 17, .1);
+}
+#top .hero-warranty-divider { color: #666; }
+
+#contact .cta-panel {
+  --text: #fff;
+  --heading: #fff;
+  --muted: #c5c5c5;
+  --accent: #fff;
+}
+#contact > .cta-panel .eyebrow { color: #ddd !important; }
+#contact > .cta-panel .eyebrow::before { background: #fff; }
+#contact > .cta-panel p { color: #c5c5c5; }
+#contact > .cta-panel .button {
+  background: #fff;
+  color: #080808;
+  border-color: #fff;
+}
+#contact > .cta-panel .button:hover { background: #ddd; color: #080808; }
+
+#approach .approach-item p { color: #555; }
+
+@media (prefers-contrast: more) {
+  #top, #services, #approach, #process, #inquiry, .footer,
+  .page-hero, .detail-content { --muted: #333; }
+  #work, #warranty, #about, #faq, .cta-panel { --muted: #e5e5e5; }
+}
