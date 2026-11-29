@@ -30,7 +30,7 @@ button, input, textarea, select { font: inherit; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   color: var(--muted); font: 500 11px/1.2 var(--font-mono), monospace;
-  letter-spacing: .12em; text-transform: uppercase;
+  letter-spacing: .025em;
 }
 .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .display { font-family: var(--font-display), sans-serif; letter-spacing: -.075em; font-weight: 600; }
@@ -69,12 +69,12 @@ button, input, textarea, select { font: inherit; }
 .showcase-note { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
 .showcase-note h2 { max-width: 310px; margin: 28px 0 0; font: 500 clamp(26px, 3vw, 40px)/1.05 var(--font-display); letter-spacing: -.055em; }
 .showcase-preview { margin: 12px; min-height: 286px; background: #dfe6d8; color: #152016; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.preview-top { display: flex; justify-content: space-between; font: 11px var(--font-mono); text-transform: uppercase; }
+.preview-top { display: flex; justify-content: space-between; font: 11px var(--font-mono); }
 .preview-main { display: grid; grid-template-columns: 1fr .7fr; align-items: end; gap: 20px; }
 .preview-main h3 { margin: 0; max-width: 450px; font: 600 clamp(34px, 5vw, 65px)/.92 var(--font-display); letter-spacing: -.08em; }
 .preview-card { min-height: 125px; background: #c7f36b; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
 .preview-card span { font: 10px var(--font-mono); }
-.hero-bottom { display: flex; justify-content: space-between; margin-top: 24px; color: var(--muted); font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.hero-bottom { display: flex; justify-content: space-between; margin-top: 24px; color: var(--muted); font: 10px var(--font-mono); letter-spacing: .025em; }
 
 .work-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
 .project-card { display: block; min-width: 0; }
@@ -88,7 +88,7 @@ button, input, textarea, select { font: inherit; }
 .project-visual h3 { max-width: 420px; font: 600 clamp(34px, 4vw, 56px)/.95 var(--font-display); letter-spacing: -.07em; }
 .project-meta { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; }
 .project-meta p { margin: 0; font-size: 13px; }
-.project-meta small { color: var(--muted); font: 10px var(--font-mono); text-transform: uppercase; }
+.project-meta small { color: var(--muted); font: 10px var(--font-mono); }
 
 .service-list { border-top: 1px solid var(--line); }
 .service-row { display: grid; grid-template-columns: 70px 1fr 1fr 36px; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding .2s ease; }
@@ -118,7 +118,7 @@ button, input, textarea, select { font: inherit; }
 .warranty-side { display: flex; flex-direction: column; justify-content: center; padding-left: 36px; border-left: 1px solid var(--line); }
 .warranty-number { display: flex; align-items: baseline; gap: 12px; color: var(--accent); }
 .warranty-number strong { font: 600 clamp(76px, 9vw, 112px)/.85 var(--font-display); letter-spacing: -.09em; }
-.warranty-number span, .warranty-side-label { font: 11px var(--font-mono); letter-spacing: .12em; }
+.warranty-number span, .warranty-side-label { font: 11px var(--font-mono); letter-spacing: .04em; }
 .warranty-side-label { margin-top: 12px; color: var(--muted); }
 .warranty-includes { display: grid; gap: 13px; margin-top: 36px; font-size: 12px; }
 .warranty-check { margin-right: 9px; color: var(--accent); }
@@ -158,10 +158,10 @@ button, input, textarea, select { font: inherit; }
 .footer { padding: 70px 0 30px; }
 .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; padding-bottom: 65px; }
 .footer-tagline { max-width: 300px; margin: 20px 0 0; color: var(--muted); font: 500 25px/1.2 var(--font-display); letter-spacing: -.04em; }
-.footer-col h4 { color: var(--muted); font: 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.footer-col h4 { color: var(--muted); font: 10px var(--font-mono); letter-spacing: .025em; }
 .footer-col a { display: block; width: fit-content; margin-top: 14px; font-size: 13px; }
 .footer-col a:hover { color: var(--accent); }
-.footer-bottom { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; color: var(--muted); font: 10px var(--font-mono); text-transform: uppercase; }
+.footer-bottom { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; color: var(--muted); font: 10px var(--font-mono); }
 
 .page-hero { padding: 180px 0 80px; }
 .page-hero h1 { max-width: 850px; margin: 25px 0; font: 600 clamp(54px, 8vw, 100px)/.92 var(--font-display); letter-spacing: -.08em; }
