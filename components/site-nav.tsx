@@ -7,6 +7,7 @@ import { Brand } from "@/components/brand";
 const links = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/#services" },
+  { label: "Warranty", href: "/#warranty" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
 ];
