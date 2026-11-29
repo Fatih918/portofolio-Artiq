@@ -50,7 +50,7 @@ function ProjectVisual({ tone, name, category }: { tone: string; name: string; c
 }
 
 export function HomePage() {
-  const [formState, setFormState] = useState<"idle" | "invalid" | "ready">("idle");
+  const [formState, setFormState] = useState<"idle" | "invalid" | "ready" | "missing-contact">("idle");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,8 +68,13 @@ export function HomePage() {
       `Service: ${data.get("service")}`,
       `Project: ${data.get("description")}`,
     ].join("\n");
+    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\\D/g, "");
+    if (!whatsappNumber) {
+      setFormState("missing-contact");
+      return;
+    }
     setFormState("ready");
-    window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -174,7 +179,8 @@ export function HomePage() {
             <label className="form-field">Service needed<select name="service" required defaultValue=""><option value="" disabled>Select a service</option><option>Landing Page</option><option>Company Profile</option><option>Custom Web Application</option><option>Dashboard & Admin Panel</option><option>Not sure yet</option></select></label>
             <label className="form-field">Project description<textarea name="description" required rows={4} placeholder="What are you looking to build?" /></label>
             <button className="button button-primary" type="submit">Continue to WhatsApp <ArrowUpRight size={15} /></button>
-            {formState === "ready" && <p role="status" className="form-feedback">Your inquiry summary is ready in WhatsApp. Send the message to complete your inquiry.</p>}
+            {formState === "ready" && <p role="status" className="form-feedback">WhatsApp opened with your inquiry summary. Send the message to complete your inquiry.</p>}
+            {formState === "missing-contact" && <p role="alert" className="form-feedback">WhatsApp contact is not configured yet. Add NEXT_PUBLIC_WHATSAPP_NUMBER to the environment before accepting inquiries.</p>}
             {formState === "invalid" && <p role="alert" className="form-feedback">Please complete the required fields.</p>}
           </form>
         </div>
