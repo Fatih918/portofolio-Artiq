@@ -13,9 +13,30 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
+  if (!project) {
+    return {
+      title: "Proyek tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+
   return {
-    title: project?.name ?? "Proyek",
-    description: project?.summary,
+    title: project.name,
+    description: project.summary,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.name} — Artiq`,
+      description: project.summary,
+      url: `/work/${project.slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary",
+      title: `${project.name} — Artiq`,
+      description: project.summary,
+    },
   };
 }
 
