@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
+import { ProductFeatureStack } from "@/components/product-feature-stack";
 
 const services = [
   ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
@@ -37,21 +38,6 @@ const faqs = [
   ["Apakah fitur baru atau perubahan desain besar termasuk garansi?", "Tidak. Penambahan fitur, halaman atau alur kerja baru, perubahan desain besar, gangguan layanan pihak ketiga, dan masalah akibat perubahan oleh pihak lain tidak termasuk garansi. Kebutuhan tersebut dapat dibahas sebagai pekerjaan terpisah."],
   ["Bagaimana jika masa garansi sudah berakhir?", "Setelah masa garansi 30 hari berakhir, layanan pemeliharaan dan pengembangan lanjutan dapat dibicarakan secara terpisah."],
 ];
-
-function ProjectVisual({ tone, name, category }: { tone: string; name: string; category: string }) {
-  return (
-    <div className={`project-visual tone-${tone}`}>
-      <div className="project-visual-inner">
-        <div className="preview-top"><span>ARTIQ / KARYA PILIHAN</span><span>↗</span></div>
-        <div>
-          <span className="eyebrow">{category}</span>
-          <h3>{name}</h3>
-        </div>
-        <div className="preview-top"><span>PROYEK KONSEP</span><span>2026</span></div>
-      </div>
-    </div>
-  );
-}
 
 export function HomePage() {
   return (
@@ -97,25 +83,34 @@ export function HomePage() {
             <p className="section-copy">Kumpulan proyek dan konsep digital yang menunjukkan pendekatan kami dalam desain, teknologi, dan kebutuhan bisnis.</p>
           </div>
         </Reveal>
-        <div className="work-grid">
-          {projects.slice(0, 2).map((project, index) => (
-            <Reveal key={project.slug} delay={index * 0.08} className="project-card">
-              <Link href={`/work/${project.slug}`}>
-                <ProjectVisual tone={project.tone} name={project.name} category={project.category} />
-                <div className="project-meta"><p>{project.name}<br /><small>{project.kind} · {project.category}</small></p><ArrowUpRight size={18} /></div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <ProductFeatureStack
+          variant="project"
+          items={projects.filter((project) => project.featured).map((project) => ({
+            eyebrow: project.category,
+            title: project.name,
+            description: project.summary,
+            meta: `${project.kind} · ${project.year}`,
+            tone: project.tone,
+            href: `/work/${project.slug}`,
+          }))}
+        />
         <div style={{ marginTop: 38 }}><Link className="button button-ghost" href="/work">Lihat semua karya <ArrowUpRight size={15} /></Link></div>
       </section>
 
       <section className="section" id="services">
         <div className="container">
           <Reveal><div className="section-heading"><div><span className="eyebrow">02 / Layanan kami</span><h2 className="section-title">Solusi digital untuk kebutuhan bisnis.</h2></div><p className="section-copy">Solusi yang tepat berawal dari memahami masalah. Kami membantu menentukan kebutuhan sebelum memilih teknologi.</p></div></Reveal>
-          <div className="service-list">
-            {services.map(([number, title, description]) => <div className="service-row" key={number}><h3>{title}</h3><p>{description}</p><ArrowUpRight className="service-arrow" size={20} /></div>)}
-          </div>
+          <ProductFeatureStack
+            variant="service"
+            items={services.map(([number, title, description]) => ({
+              eyebrow: `Layanan ${number}`,
+              title,
+              description,
+              meta: "Diskusikan kebutuhan Anda",
+              href: "#contact",
+              tone: number === "02" ? ("stone" as const) : number === "03" ? ("ink" as const) : ("blueprint" as const),
+            }))}
+          />
         </div>
       </section>
 
