@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-type FormState = "idle" | "invalid" | "ready" | "missing-contact";
+type FormState = "idle" | "invalid" | "missing-contact";
 
 export function InquiryForm() {
   const [formState, setFormState] = useState<FormState>("idle");
@@ -32,12 +32,8 @@ export function InquiryForm() {
       return;
     }
 
-    setFormState("ready");
-    window.open(
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`;
+    window.location.assign(whatsappUrl);
   }
 
   return (
@@ -48,7 +44,6 @@ export function InquiryForm() {
       <label className="form-field">Layanan yang dibutuhkan<select name="service" required defaultValue=""><option value="" disabled>Pilih layanan</option><option>Halaman Promosi</option><option>Profil Perusahaan</option><option>Aplikasi Web Kustom</option><option>Dasbor & Panel Admin</option><option>Belum yakin</option></select></label>
       <label className="form-field">Ceritakan kebutuhan proyek<textarea name="description" required rows={4} placeholder="Website atau aplikasi seperti apa yang ingin Anda buat?" /></label>
       <button className="button button-primary" type="submit">Lanjutkan ke WhatsApp <ArrowUpRight size={15} /></button>
-      {formState === "ready" && <p role="status" className="form-feedback">WhatsApp terbuka dengan ringkasan konsultasi Anda. Kirim pesan tersebut untuk menyelesaikan permintaan konsultasi.</p>}
       {formState === "missing-contact" && <p role="alert" className="form-feedback">Nomor WhatsApp belum dikonfigurasi. Tambahkan NEXT_PUBLIC_WHATSAPP_NUMBER sebelum formulir konsultasi digunakan.</p>}
       {formState === "invalid" && <p role="alert" className="form-feedback">Silakan lengkapi semua kolom yang wajib diisi.</p>}
     </form>
