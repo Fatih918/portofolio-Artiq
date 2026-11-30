@@ -1494,3 +1494,42 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   color: #fff;
   font-weight: 800;
 }
+
+
+/* Apply the ripple interaction to every navigation destination. */
+.nav-links {
+  gap: 10px;
+}
+
+.nav-wrap .nav-link-ripple {
+  min-height: 38px;
+  padding-inline: 12px;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.nav-wrap .nav-link-ripple:hover {
+  color: #fff;
+}
+
+.nav-wrap .mobile-menu {
+  gap: 12px;
+}
+
+.nav-wrap .mobile-menu .mobile-nav-link {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding-inline: 14px;
+  font: 700 14px/1 var(--font-body), sans-serif;
+  color: #fff;
+}
+
+@media (max-width: 680px) {
+  .nav-wrap .mobile-menu .mobile-nav-link {
+    min-height: 46px;
+  }
+}
