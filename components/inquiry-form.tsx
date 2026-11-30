@@ -26,7 +26,7 @@ export function InquiryForm() {
       `Kebutuhan proyek: ${data.get("description")}`,
     ].join("\n");
 
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^0-9]/g, "");
+    const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285709051919").replace(/[^0-9]/g, "");
     if (!whatsappNumber) {
       setFormState("missing-contact");
       return;
