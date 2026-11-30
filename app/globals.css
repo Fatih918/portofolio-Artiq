@@ -1435,7 +1435,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 
 
 
-/* Navbar refresh — bold black navigation and blue-to-black ripple CTA */
+
+/* Navbar refresh — Algolia-inspired blue navigation buttons. */
 .nav-wrap,
 .nav-wrap.scrolled {
   color: #111318;
@@ -1450,17 +1451,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 .nav-wrap .brand-mark,
 .nav-wrap.scrolled .brand-mark {
   color: var(--accent);
-}
-
-.nav-wrap .nav-links,
-.nav-wrap.scrolled .nav-links {
-  color: #111318;
-  font-weight: 700;
-}
-
-.nav-wrap .nav-links a:hover,
-.nav-wrap.scrolled .nav-links a:hover {
-  color: var(--accent-strong);
 }
 
 .nav-wrap.scrolled {
@@ -1479,57 +1469,4 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   background: var(--surface);
   color: #111318;
   border-color: var(--line);
-}
-
-.nav-wrap .mobile-menu a {
-  color: #111318;
-  font-weight: 700;
-}
-
-.nav-wrap .mobile-menu a:hover {
-  color: var(--accent-strong);
-}
-
-.nav-wrap .ripple-button {
-  color: #fff;
-  font-weight: 800;
-}
-
-
-/* Apply the ripple interaction to every navigation destination. */
-.nav-links {
-  gap: 10px;
-}
-
-.nav-wrap .nav-link-ripple {
-  min-height: 38px;
-  padding-inline: 12px;
-  border-radius: 3px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-.nav-wrap .nav-link-ripple:hover {
-  color: #fff;
-}
-
-.nav-wrap .mobile-menu {
-  gap: 12px;
-}
-
-.nav-wrap .mobile-menu .mobile-nav-link {
-  width: 100%;
-  justify-content: flex-start;
-  min-height: 44px;
-  padding-inline: 14px;
-  font: 700 14px/1 var(--font-body), sans-serif;
-  color: #fff;
-}
-
-@media (max-width: 680px) {
-  .nav-wrap .mobile-menu .mobile-nav-link {
-    min-height: 46px;
-  }
 }

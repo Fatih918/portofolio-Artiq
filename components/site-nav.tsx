@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand";
-import RippleButton from "@/components/animata/button/ripple-button";
+import AlgoliaBlueButton from "@/components/animata/button/algolia-blue-button";
 
 const links = [
   { label: "Portofolio", href: "/work" },
@@ -52,13 +52,13 @@ export function SiteNav() {
         <Brand />
         <nav className="nav-links" aria-label="Navigasi utama">
           {links.map((link) => (
-            <RippleButton key={link.href} href={link.href} className="nav-link-ripple">
+            <AlgoliaBlueButton key={link.href} href={link.href} className="nav-link-button">
               {link.label}
-            </RippleButton>
+            </AlgoliaBlueButton>
           ))}
         </nav>
         <div className="nav-actions">
-          <RippleButton href="/#contact" aria-label="Konsultasi proyek">Konsultasi Proyek <ArrowUpRight size={15} /></RippleButton>
+          <AlgoliaBlueButton href="/#contact" aria-label="Konsultasi proyek">Konsultasi Proyek <ArrowUpRight size={15} /></AlgoliaBlueButton>
           <button
             ref={menuToggleRef}
             className="menu-toggle"
@@ -80,11 +80,11 @@ export function SiteNav() {
           aria-label="Navigasi seluler"
         >
           {links.map((link) => (
-            <RippleButton key={link.href} href={link.href} onClick={closeMenu} className="nav-link-ripple mobile-nav-link">
+            <AlgoliaBlueButton key={link.href} href={link.href} onClick={closeMenu} className="nav-link-button mobile-nav-button">
               {link.label}
-            </RippleButton>
+            </AlgoliaBlueButton>
           ))}
-          <RippleButton href="/#contact" onClick={closeMenu} className="mobile-nav-link">Konsultasi Proyek ↗</RippleButton>
+          <AlgoliaBlueButton href="/#contact" onClick={closeMenu} className="mobile-nav-button">Konsultasi Proyek ↗</AlgoliaBlueButton>
         </nav>
       )}
     </header>
