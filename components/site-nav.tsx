@@ -52,7 +52,7 @@ export function SiteNav() {
         <Brand />
         <nav className="nav-links" aria-label="Navigasi utama">
           {links.map((link) => (
-            <AlgoliaBlueButton key={link.href} href={link.href} className="nav-link-ripple">
+            <AlgoliaBlueButton key={link.href} href={link.href} className="nav-link-button">
               {link.label}
             </AlgoliaBlueButton>
           ))}
@@ -80,11 +80,11 @@ export function SiteNav() {
           aria-label="Navigasi seluler"
         >
           {links.map((link) => (
-            <AlgoliaBlueButton key={link.href} href={link.href} onClick={closeMenu} className="nav-link-ripple mobile-nav-link">
+            <AlgoliaBlueButton key={link.href} href={link.href} onClick={closeMenu} className="nav-link-button mobile-nav-button">
               {link.label}
             </AlgoliaBlueButton>
           ))}
-          <AlgoliaBlueButton href="/#contact" onClick={closeMenu} className="mobile-nav-link">Konsultasi Proyek ↗</AlgoliaBlueButton>
+          <AlgoliaBlueButton href="/#contact" onClick={closeMenu} className="mobile-nav-button">Konsultasi Proyek ↗</AlgoliaBlueButton>
         </nav>
       )}
     </header>
