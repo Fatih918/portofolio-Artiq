@@ -1433,3 +1433,64 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 }
 
 
+
+
+/* Navbar refresh — bold black navigation and blue-to-black ripple CTA */
+.nav-wrap,
+.nav-wrap.scrolled {
+  color: #111318;
+}
+
+.nav-wrap .brand,
+.nav-wrap.scrolled .brand {
+  color: #111318;
+  font-weight: 800;
+}
+
+.nav-wrap .brand-mark,
+.nav-wrap.scrolled .brand-mark {
+  color: var(--accent);
+}
+
+.nav-wrap .nav-links,
+.nav-wrap.scrolled .nav-links {
+  color: #111318;
+  font-weight: 700;
+}
+
+.nav-wrap .nav-links a:hover,
+.nav-wrap.scrolled .nav-links a:hover {
+  color: var(--accent-strong);
+}
+
+.nav-wrap.scrolled {
+  background: rgba(247, 247, 245, .94);
+  border-color: var(--line);
+}
+
+.nav-wrap .menu-toggle,
+.nav-wrap.scrolled .menu-toggle {
+  color: #111318;
+  border-color: var(--line);
+}
+
+.nav-wrap .mobile-menu,
+.nav-wrap.scrolled .mobile-menu {
+  background: var(--surface);
+  color: #111318;
+  border-color: var(--line);
+}
+
+.nav-wrap .mobile-menu a {
+  color: #111318;
+  font-weight: 700;
+}
+
+.nav-wrap .mobile-menu a:hover {
+  color: var(--accent-strong);
+}
+
+.nav-wrap .ripple-button {
+  color: #fff;
+  font-weight: 800;
+}

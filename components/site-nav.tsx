@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand";
+import RippleButton from "@/components/animata/button/ripple-button";
 
 const links = [
   { label: "Portofolio", href: "/work" },
@@ -55,7 +56,7 @@ export function SiteNav() {
           {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </nav>
         <div className="nav-actions">
-          <Link className="button button-primary" href="/#contact">Konsultasi Proyek <ArrowUpRight size={15} /></Link>
+          <RippleButton href="/#contact" aria-label="Konsultasi proyek">Konsultasi Proyek <ArrowUpRight size={15} /></RippleButton>
           <button
             ref={menuToggleRef}
             className="menu-toggle"
