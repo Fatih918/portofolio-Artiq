@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand";
@@ -53,7 +51,11 @@ export function SiteNav() {
       <div className="container nav-inner">
         <Brand />
         <nav className="nav-links" aria-label="Navigasi utama">
-          {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          {links.map((link) => (
+            <RippleButton key={link.href} href={link.href} className="nav-link-ripple">
+              {link.label}
+            </RippleButton>
+          ))}
         </nav>
         <div className="nav-actions">
           <RippleButton href="/#contact" aria-label="Konsultasi proyek">Konsultasi Proyek <ArrowUpRight size={15} /></RippleButton>
@@ -78,11 +80,11 @@ export function SiteNav() {
           aria-label="Navigasi seluler"
         >
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={closeMenu}>
+            <RippleButton key={link.href} href={link.href} onClick={closeMenu} className="nav-link-ripple mobile-nav-link">
               {link.label}
-            </Link>
+            </RippleButton>
           ))}
-          <Link href="/#contact" onClick={closeMenu}>Konsultasi Proyek ↗</Link>
+          <RippleButton href="/#contact" onClick={closeMenu} className="mobile-nav-link">Konsultasi Proyek ↗</RippleButton>
         </nav>
       )}
     </header>
