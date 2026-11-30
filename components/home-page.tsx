@@ -39,21 +39,6 @@ const faqs = [
   ["Bagaimana jika masa garansi sudah berakhir?", "Setelah masa garansi 30 hari berakhir, layanan pemeliharaan dan pengembangan lanjutan dapat dibicarakan secara terpisah."],
 ];
 
-function ProjectVisual({ tone, name, category }: { tone: string; name: string; category: string }) {
-  return (
-    <div className={`project-visual tone-${tone}`}>
-      <div className="project-visual-inner">
-        <div className="preview-top"><span>ARTIQ / KARYA PILIHAN</span><span>↗</span></div>
-        <div>
-          <span className="eyebrow">{category}</span>
-          <h3>{name}</h3>
-        </div>
-        <div className="preview-top"><span>PROYEK KONSEP</span><span>2026</span></div>
-      </div>
-    </div>
-  );
-}
-
 export function HomePage() {
   return (
     <main id="main-content" className="site-shell">

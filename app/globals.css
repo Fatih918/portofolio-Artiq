@@ -1596,9 +1596,20 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   border-color: var(--accent);
 }
 @media (max-width: 900px) {
-  .product-feature-stack { padding-inline: 8px; }
-  .product-feature-card { min-height: 360px; padding: 18px; }
-  .product-feature-card + .product-feature-card { margin-left: -26px; }
+  .product-feature-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 8px 0 24px;
+  }
+  .product-feature-card {
+    min-height: 330px;
+    padding: 18px;
+    transform: none;
+  }
+  .product-feature-card + .product-feature-card { margin-left: 0; }
+  .product-feature-card:hover,
+  .product-feature-card:focus-visible { transform: translateY(-4px); }
   .product-feature-card-copy h3 { font-size: clamp(20px, 2.8vw, 26px); }
 }
 @media (max-width: 680px) {
