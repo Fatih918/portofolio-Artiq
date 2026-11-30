@@ -1,11 +1,13 @@
 "use client";
 
-import { useCallback, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import Link from "next/link";
+import { useCallback, useRef, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 
 import "./ripple-button.css";
 
-interface RippleButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface RippleButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
+  href: string;
 }
 
 export default function RippleButton({
@@ -16,11 +18,11 @@ export default function RippleButton({
   onMouseMove,
   ...props
 }: RippleButtonProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   const rippleRef = useRef<HTMLSpanElement>(null);
   const isActiveRef = useRef(false);
 
-  const positionRipple = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+  const positionRipple = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
     const button = buttonRef.current;
     const ripple = rippleRef.current;
     if (!button || !ripple) return;
@@ -33,7 +35,7 @@ export default function RippleButton({
     ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
   }, []);
 
-  const handleMouseEnter = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouseEnter = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
     onMouseEnter?.(event);
     if (event.target !== event.currentTarget || isActiveRef.current) return;
 
@@ -46,12 +48,12 @@ export default function RippleButton({
     ripple.classList.add("is-entering");
   }, [onMouseEnter, positionRipple]);
 
-  const handleMouseMove = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouseMove = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
     onMouseMove?.(event);
     if (isActiveRef.current) positionRipple(event);
   }, [onMouseMove, positionRipple]);
 
-  const handleMouseLeave = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouseLeave = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
     onMouseLeave?.(event);
     if (event.target !== event.currentTarget) return;
 
@@ -64,7 +66,7 @@ export default function RippleButton({
   }, [onMouseLeave]);
 
   return (
-    <button
+    <Link
       {...props}
       ref={buttonRef}
       className={`ripple-button ${className ?? ""}`.trim()}
@@ -74,6 +76,6 @@ export default function RippleButton({
     >
       <span className="ripple-button__label">{children}</span>
       <span ref={rippleRef} className="ripple-button__effect" aria-hidden="true" />
-    </button>
+    </Link>
   );
 }
