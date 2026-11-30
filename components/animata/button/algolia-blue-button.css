@@ -89,3 +89,21 @@
     transform: none;
   }
 }
+
+/* Switch to the compact menu before tablet navigation becomes crowded. */
+@media (max-width: 900px) {
+  .nav-wrap .nav-links {
+    display: none;
+  }
+
+  .nav-wrap .menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-wrap .nav-actions .algolia-blue-btn {
+    display: none;
+  }
+}
