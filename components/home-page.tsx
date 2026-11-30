@@ -108,7 +108,7 @@ export function HomePage() {
               description,
               meta: "Diskusikan kebutuhan Anda",
               href: "#contact",
-              tone: number === "02" ? "stone" : number === "03" ? "ink" : "blueprint",
+              tone: number === "02" ? ("stone" as const) : number === "03" ? ("ink" as const) : ("blueprint" as const),
             }))}
           />
         </div>
