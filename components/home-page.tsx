@@ -5,6 +5,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 import { ProductFeatureStack } from "@/components/product-feature-stack";
+import { ProjectPreviewList } from "@/components/project-preview";
 
 const services = [
   ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
@@ -83,8 +84,7 @@ export function HomePage() {
             <p className="section-copy">Kumpulan proyek dan konsep digital yang menunjukkan pendekatan kami dalam desain, teknologi, dan kebutuhan bisnis.</p>
           </div>
         </Reveal>
-        <ProductFeatureStack
-          variant="project"
+        <ProjectPreviewList
           items={projects.filter((project) => project.featured).map((project) => ({
             eyebrow: project.category,
             title: project.name,
@@ -92,6 +92,7 @@ export function HomePage() {
             meta: `${project.kind} · ${project.year}`,
             tone: project.tone,
             href: `/work/${project.slug}`,
+            liveUrl: project.liveUrl,
           }))}
         />
         <div style={{ marginTop: 38 }}><Link className="button button-ghost" href="/work">Lihat semua karya <ArrowUpRight size={15} /></Link></div>
