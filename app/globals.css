@@ -1660,6 +1660,31 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   .product-feature-card { min-height: 300px; }
   .product-feature-art { min-height: 92px; }
 }
+/* Mobile services carousel: scoped to the service stack only. */
+@media (max-width: 680px) {
+  .product-feature-stack--service {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 8px 4px 22px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-feature-stack--service::-webkit-scrollbar { display: none; }
+  .product-feature-stack--service .product-feature-card {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .product-feature-stack--service .product-feature-card + .product-feature-card {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-feature-stack--service { scroll-behavior: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   .product-feature-card, .product-feature-arrow { transition: none !important; }
 }
