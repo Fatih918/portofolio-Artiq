@@ -910,6 +910,37 @@ button, input, textarea, select {
   line-height: 1.9;
 }
 
+
+.project-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-stack-list li {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 12px var(--font-mono);
+}
+
+.project-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 34px 0 18px;
+}
+
+.project-resource-links .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
 @media (max-width: 900px) {
   .container {
     width: min(100% - 64px, var(--container));
