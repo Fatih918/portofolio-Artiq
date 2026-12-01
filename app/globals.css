@@ -1664,16 +1664,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 @media (max-width: 680px) {
   .product-feature-stack--service {
     display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 16px;
     overflow-x: auto;
-    padding: 8px 4px 22px;
+    padding: 8px 0 22px;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
   .product-feature-stack--service::-webkit-scrollbar { display: none; }
   .product-feature-stack--service .product-feature-card {
-    flex: 0 0 86%;
+    flex: 0 0 100%;
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
