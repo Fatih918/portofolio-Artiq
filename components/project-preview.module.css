@@ -10,6 +10,7 @@
   min-width: 0;
   min-height: 440px;
   perspective: 1400px;
+  background: transparent;
 }
 
 .cardInner {
@@ -30,8 +31,8 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(25, 27, 32, .13);
-  background: #fff;
+  border: 0;
+  background: transparent;
   color: var(--heading);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -230,7 +231,26 @@
   .mockSite { min-height: 190px; }
 }
 @media (max-width: 600px) {
-  .gallery { grid-template-columns: 1fr; gap: 18px; }
+  .gallery {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 6vw 18px 0;
+    margin-right: -6vw;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
   .card, .cardInner { min-height: 450px; }
   .thumbnail { padding: 24px 20px 42px; }
   .mockSite { min-height: 215px; padding: 16px; }
