@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import styles from "./project-preview.module.css";
 
-type ProjectPreviewItem = {
+type ProjectCardItem = {
   eyebrow: string;
   title: string;
   description: string;
@@ -12,59 +12,41 @@ type ProjectPreviewItem = {
   tone?: "blueprint" | "stone" | "ink";
 };
 
-export function ProjectPreviewList({ items }: { items: ProjectPreviewItem[] }) {
+export function ProjectPreviewList({ items }: { items: ProjectCardItem[] }) {
   return (
-    <div className={styles.list}>
-      {items.map((item, index) => {
-        const hostname = item.liveUrl ? new URL(item.liveUrl).hostname : "Preview konsep";
-        return (
-          <article className={`${styles.row} ${styles[`tone_${item.tone ?? "blueprint"}`]}`} key={item.title}>
-            <div className={styles.window}>
-              <div className={styles.toolbar}>
-                <div className={styles.dots} aria-hidden="true"><i /><i /><i /></div>
-                <span className={styles.url}>{hostname}</span>
-                {item.liveUrl ? (
-                  <a href={item.liveUrl} target="_blank" rel="noreferrer" aria-label={`Buka website ${item.title} di tab baru`}>
-                    <ExternalLink size={14} />
-                  </a>
-                ) : <span className={styles.concept}>CONCEPT</span>}
+    <div className={styles.gallery}>
+      {items.map((item, index) => (
+        <Link
+          className={`${styles.card} ${styles[`tone_${item.tone ?? "blueprint"}`]}`}
+          href={item.href}
+          key={item.title}
+        >
+          <div className={styles.thumbnail} aria-hidden="true">
+            <div className={styles.browser}>
+              <div className={styles.browserBar}>
+                <span /><span /><span />
+                <i>{item.liveUrl ? new URL(item.liveUrl).hostname : "artiq.studio"}</i>
               </div>
-              {item.liveUrl ? (
-                <iframe
-                  className={styles.frame}
-                  src={item.liveUrl}
-                  title={`Preview website ${item.title}`}
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              ) : (
-                <div className={styles.placeholder}>
-                  <span>{item.eyebrow}</span>
+              <div className={styles.mockSite}>
+                <div className={styles.mockNav}><b>{item.title.split(" ")[0]}</b><span>MENU&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span></div>
+                <div className={styles.mockHero}>
+                  <small>{item.eyebrow}</small>
                   <strong>{item.title}</strong>
-                  <p>{item.description}</p>
-                  <span>VISUAL CONCEPT / {String(index + 1).padStart(2, "0")}</span>
+                  <em>DESIGNED TO MOVE FORWARD ↗</em>
                 </div>
-              )}
-            </div>
-            <div className={styles.copy}>
-              <div className={styles.meta}><span>{item.eyebrow}</span><span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span></div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <span className={styles.kind}>{item.meta}</span>
-              <div className={styles.actions}>
-                {item.liveUrl ? (
-                  <a className="button button-primary" href={item.liveUrl} target="_blank" rel="noreferrer">
-                    Lihat website <ArrowUpRight size={15} />
-                  </a>
-                ) : null}
-                <Link className="button button-ghost" href={item.href}>
-                  Studi kasus <ArrowUpRight size={15} />
-                </Link>
+                <div className={styles.mockBlocks}><span /><span /><span /></div>
               </div>
             </div>
-          </article>
-        );
-      })}
+            <span className={styles.viewHint}>LIHAT PROYEK <ArrowUpRight size={13} /></span>
+          </div>
+          <div className={styles.cardInfo}>
+            <div className={styles.cardMeta}><span>{item.eyebrow}</span><span>{String(index + 1).padStart(2, "0")}</span></div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <div className={styles.cardBottom}><span>{item.meta}</span><span className={styles.arrow}><ArrowUpRight size={17} /></span></div>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }
