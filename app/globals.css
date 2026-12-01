@@ -1660,6 +1660,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   .product-feature-card { min-height: 300px; }
   .product-feature-art { min-height: 92px; }
 }
+/* Match the hero showcase: services span the full container width. */
+.product-feature-stack--service {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
 /* Mobile services carousel: scoped to the service stack only. */
 @media (max-width: 680px) {
   .product-feature-stack--service {
