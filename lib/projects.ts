@@ -33,6 +33,7 @@ export const projects: Project[] = [
     status: "Dalam pengembangan",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
     repositoryUrl: "https://github.com/Fatih918/Credo-Store",
+    liveUrl: "https://credo-store.vercel.app/",
     featured: true,
   },
   {
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     status: "Dalam pengembangan",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Auth.js"],
     repositoryUrl: "https://github.com/Fatih918/personal_schedule_app",
+    liveUrl: "https://personalscheduleapp.vercel.app/",
     featured: true,
   },
   {
