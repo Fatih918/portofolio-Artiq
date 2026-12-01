@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Github, Globe } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { getProject, projects } from "@/lib/projects";
@@ -65,6 +65,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p>{project.solution}</p>
           <h2>Detail proyek</h2>
           <p>Jenis proyek: {project.kind}. Kategori: {project.category}. Peran: {project.role}. Tahun: {project.year}.</p>
+          {project.status ? <p>Status: {project.status}.</p> : null}
+          {project.stack?.length ? (
+            <>
+              <h2>Teknologi</h2>
+              <ul className="project-stack-list">
+                {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+            </>
+          ) : null}
+          <div className="project-resource-links">
+            {project.liveUrl ? (
+              <a className="button button-primary" href={project.liveUrl} target="_blank" rel="noreferrer">
+                <Globe size={15} /> Lihat demo <ArrowUpRight size={15} />
+              </a>
+            ) : null}
+            {project.repositoryUrl ? (
+              <a className="button button-ghost" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+                <Github size={15} /> Lihat repositori <ArrowUpRight size={15} />
+              </a>
+            ) : null}
+          </div>
           <Link className="button button-ghost" href="/#contact">Konsultasikan proyek serupa <ArrowUpRight size={15} /></Link>
         </section>
       </main>
