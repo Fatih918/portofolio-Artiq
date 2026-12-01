@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, RotateCw } from "lucide-react";
 import styles from "./project-preview.module.css";
 
 type ProjectCardItem = {
@@ -12,15 +15,13 @@ type ProjectCardItem = {
   tone?: "blueprint" | "stone" | "ink";
 };
 
-export function ProjectPreviewList({ items }: { items: ProjectCardItem[] }) {
+function FlipProjectCard({ item, index }: { item: ProjectCardItem; index: number }) {
+  const [flipped, setFlipped] = useState(false);
+
   return (
-    <div className={styles.gallery}>
-      {items.map((item, index) => (
-        <Link
-          className={`${styles.card} ${styles[`tone_${item.tone ?? "blueprint"}`]}`}
-          href={item.href}
-          key={item.title}
-        >
+    <article className={`${styles.card} ${styles[`tone_${item.tone ?? "blueprint"}`]}`}>
+      <div className={`${styles.cardInner} ${flipped ? styles.flipped : ""}`}>
+        <div className={styles.cardFace} aria-hidden={flipped}>
           <div className={styles.thumbnail} aria-hidden="true">
             <div className={styles.browser}>
               <div className={styles.browserBar}>
@@ -37,15 +38,66 @@ export function ProjectPreviewList({ items }: { items: ProjectCardItem[] }) {
                 <div className={styles.mockBlocks}><span /><span /><span /></div>
               </div>
             </div>
-            <span className={styles.viewHint}>LIHAT PROYEK <ArrowUpRight size={13} /></span>
+            <span className={styles.viewHint}>PROJECT PREVIEW <span>↗</span></span>
           </div>
           <div className={styles.cardInfo}>
             <div className={styles.cardMeta}><span>{item.eyebrow}</span><span>{String(index + 1).padStart(2, "0")}</span></div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <div className={styles.cardBottom}><span>{item.meta}</span><span className={styles.arrow}><ArrowUpRight size={17} /></span></div>
+            <div className={styles.cardBottom}>
+              <span>{item.meta}</span>
+              <button
+                className={styles.flipButton}
+                type="button"
+                aria-pressed={flipped}
+                aria-label={`Lihat detail ${item.title}`}
+                onClick={() => setFlipped(true)}
+              >
+                Detail <RotateCw size={15} />
+              </button>
+            </div>
           </div>
-        </Link>
+        </div>
+
+        <div className={`${styles.cardFace} ${styles.cardBack}`} aria-hidden={!flipped} inert={!flipped}>
+          <div className={styles.backTop}>
+            <span className={styles.backIndex}>PROJECT / {String(index + 1).padStart(2, "0")}</span>
+            <button
+              className={styles.flipButton}
+              type="button"
+              onClick={() => setFlipped(false)}
+              aria-label={`Kembali ke preview ${item.title}`}
+            >
+              <ArrowLeft size={15} /> Kembali
+            </button>
+          </div>
+          <div className={styles.backContent}>
+            <span className={styles.backEyebrow}>{item.eyebrow}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <span className={styles.backMeta}>{item.meta}</span>
+          </div>
+          <div className={styles.backActions}>
+            <Link className={styles.detailLink} href={item.href}>
+              Pelajari project <ArrowUpRight size={16} />
+            </Link>
+            {item.liveUrl ? (
+              <a className={styles.liveLink} href={item.liveUrl} target="_blank" rel="noreferrer">
+                Kunjungi website <ArrowUpRight size={15} />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function ProjectPreviewList({ items }: { items: ProjectCardItem[] }) {
+  return (
+    <div className={styles.gallery}>
+      {items.map((item, index) => (
+        <FlipProjectCard item={item} index={index} key={item.title} />
       ))}
     </div>
   );
