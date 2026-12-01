@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { projects } from "@/lib/projects";
-import { ProductFeatureStack } from "@/components/product-feature-stack";
+import { ProjectPreviewList } from "@/components/project-preview";
 
 export const metadata: Metadata = {
   title: "Portofolio",
@@ -29,8 +29,7 @@ export default function WorkPage() {
           <p className="section-copy">Pilihan proyek dan konsep yang menunjukkan perpaduan desain terarah dan pengembangan yang fungsional.</p>
         </section>
         <section className="container" style={{ paddingBottom: 120 }}>
-          <ProductFeatureStack
-            variant="project"
+          <ProjectPreviewList
             items={projects.map((project) => ({
               eyebrow: project.category,
               title: project.name,
@@ -38,6 +37,7 @@ export default function WorkPage() {
               meta: `${project.kind} · ${project.year}`,
               tone: project.tone,
               href: `/work/${project.slug}`,
+              liveUrl: project.liveUrl,
             }))}
           />
         </section>
