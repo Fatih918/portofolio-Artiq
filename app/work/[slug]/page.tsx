@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github, Globe } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { ProjectLivePreview } from "@/components/project-live-preview";
 import { getProject, projects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -13,30 +14,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) {
-    return {
-      title: "Proyek tidak ditemukan",
-      robots: { index: false, follow: false },
-    };
-  }
+  if (!project) return { title: "Proyek tidak ditemukan", robots: { index: false, follow: false } };
 
   return {
     title: project.name,
     description: project.summary,
-    alternates: {
-      canonical: `/work/${project.slug}`,
-    },
-    openGraph: {
-      title: `${project.name} — Artiq`,
-      description: project.summary,
-      url: `/work/${project.slug}`,
-      type: "article",
-    },
-    twitter: {
-      card: "summary",
-      title: `${project.name} — Artiq`,
-      description: project.summary,
-    },
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: `${project.name} — Artiq`, description: project.summary, url: `/work/${project.slug}`, type: "article" },
+    twitter: { card: "summary", title: project.name, description: project.summary },
   };
 }
 
@@ -57,6 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="preview-top"><span>{project.role}</span><span>ARTIQ / STUDI KASUS</span></div>
           </div>
         </section>
+        {project.liveUrl ? <ProjectLivePreview url={project.liveUrl} title={project.name} /> : null}
         <section className="container detail-content">
           <span className="eyebrow">Tentang proyek</span>
           <h2>Latar belakang & tantangan</h2>
@@ -66,25 +52,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2>Detail proyek</h2>
           <p>Jenis proyek: {project.kind}. Kategori: {project.category}. Peran: {project.role}. Tahun: {project.year}.</p>
           {project.status ? <p>Status: {project.status}.</p> : null}
-          {project.stack?.length ? (
-            <>
-              <h2>Teknologi</h2>
-              <ul className="project-stack-list">
-                {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
-              </ul>
-            </>
-          ) : null}
+          {project.stack?.length ? <><h2>Teknologi</h2><ul className="project-stack-list">{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul></> : null}
           <div className="project-resource-links">
-            {project.liveUrl ? (
-              <a className="button button-primary" href={project.liveUrl} target="_blank" rel="noreferrer">
-                <Globe size={15} /> Lihat demo <ArrowUpRight size={15} />
-              </a>
-            ) : null}
-            {project.repositoryUrl ? (
-              <a className="button button-ghost" href={project.repositoryUrl} target="_blank" rel="noreferrer">
-                <Github size={15} /> Lihat repositori <ArrowUpRight size={15} />
-              </a>
-            ) : null}
+            {project.liveUrl ? <a className="button button-primary" href={project.liveUrl} target="_blank" rel="noreferrer"><Globe size={15} /> Kunjungi website <ArrowUpRight size={15} /></a> : null}
+            {project.repositoryUrl ? <a className="button button-ghost" href={project.repositoryUrl} target="_blank" rel="noreferrer"><Github size={15} /> Lihat repositori <ArrowUpRight size={15} /></a> : null}
           </div>
           <Link className="button button-ghost" href="/#contact">Konsultasikan proyek serupa <ArrowUpRight size={15} /></Link>
         </section>
