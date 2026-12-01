@@ -1677,8 +1677,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   .product-feature-stack--service::-webkit-scrollbar { display: none; }
   .product-feature-stack--service .product-feature-card {
     flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
     min-height: 360px;
+    box-sizing: border-box;
+    transform: none;
     height: auto;
     overflow: visible;
     scroll-snap-align: start;
