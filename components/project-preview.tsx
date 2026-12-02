@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, RotateCw } from "lucide-react";
 import styles from "./project-preview.module.css";
@@ -17,11 +17,24 @@ type ProjectCardItem = {
 
 function FlipProjectCard({ item, index }: { item: ProjectCardItem; index: number }) {
   const [flipped, setFlipped] = useState(false);
+  const hasFlippedRef = useRef(false);
+  const frontDetailButtonRef = useRef<HTMLButtonElement>(null);
+  const backReturnButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!hasFlippedRef.current) return;
+
+    if (flipped) {
+      backReturnButtonRef.current?.focus();
+    } else {
+      frontDetailButtonRef.current?.focus();
+    }
+  }, [flipped]);
 
   return (
     <article className={`${styles.card} ${styles[`tone_${item.tone ?? "blueprint"}`]}`}>
       <div className={`${styles.cardInner} ${flipped ? styles.flipped : ""}`}>
-        <div className={styles.cardFace} aria-hidden={flipped}>
+        <div className={styles.cardFace} aria-hidden={flipped} inert={flipped}>
           <div className={styles.thumbnail} aria-hidden="true">
             <div className={styles.browser}>
               <div className={styles.browserBar}>
@@ -47,11 +60,15 @@ function FlipProjectCard({ item, index }: { item: ProjectCardItem; index: number
             <div className={styles.cardBottom}>
               <span>{item.meta}</span>
               <button
+                ref={frontDetailButtonRef}
                 className={styles.flipButton}
                 type="button"
                 aria-pressed={flipped}
                 aria-label={`Lihat detail ${item.title}`}
-                onClick={() => setFlipped(true)}
+                onClick={() => {
+                  hasFlippedRef.current = true;
+                  setFlipped(true);
+                }}
               >
                 Detail <RotateCw size={15} />
               </button>
@@ -63,9 +80,13 @@ function FlipProjectCard({ item, index }: { item: ProjectCardItem; index: number
           <div className={styles.backTop}>
             <span className={styles.backIndex}>PROJECT / {String(index + 1).padStart(2, "0")}</span>
             <button
+              ref={backReturnButtonRef}
               className={styles.flipButton}
               type="button"
-              onClick={() => setFlipped(false)}
+              onClick={() => {
+                hasFlippedRef.current = true;
+                setFlipped(false);
+              }}
               aria-label={`Kembali ke preview ${item.title}`}
             >
               <ArrowLeft size={15} /> Kembali
