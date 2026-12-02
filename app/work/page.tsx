@@ -15,6 +15,13 @@ export const metadata: Metadata = {
     description: "Lihat pilihan proyek dan konsep digital Artiq.",
     url: "/work",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portofolio — Artiq",
+    description: "Lihat pilihan proyek dan konsep digital Artiq.",
+    images: ["/opengraph-image"],
   },
 };
 
