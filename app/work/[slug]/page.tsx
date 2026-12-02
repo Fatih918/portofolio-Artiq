@@ -20,8 +20,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.name,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { title: `${project.name} — Artiq`, description: project.summary, url: `/work/${project.slug}`, type: "article" },
-    twitter: { card: "summary", title: project.name, description: project.summary },
+    openGraph: {
+      title: `${project.name} — Artiq`,
+      description: project.summary,
+      url: `/work/${project.slug}`,
+      type: "article",
+      images: ["/opengraph-image"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.name,
+      description: project.summary,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
