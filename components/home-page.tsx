@@ -6,6 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 import { ProductFeatureStack } from "@/components/product-feature-stack";
 import { ProjectPreviewList } from "@/components/project-preview";
+import { PortfolioPartnershipBanner } from "@/components/portfolio-partnership-banner";
+import { PortfolioPartnershipForm } from "@/components/portfolio-partnership-form";
 
 const services = [
   ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
@@ -76,6 +78,8 @@ export function HomePage() {
         </Reveal>
         <div className="hero-bottom"><span>Gulir untuk melihat</span><span>Perencanaan · Perancangan · Pengembangan</span></div>
       </section>
+
+      <PortfolioPartnershipBanner />
 
       <section className="container section" id="work">
         <Reveal>
@@ -170,6 +174,22 @@ export function HomePage() {
         <div id="inquiry" className="inquiry-grid" style={{ paddingTop: 80 }}>
           <div><span className="eyebrow">Konsultasi proyek</span><h2 className="section-title" style={{ fontSize: "clamp(34px, 4vw, 52px)" }}>Ceritakan kebutuhan proyek Anda.</h2><p className="section-copy" style={{ marginTop: 20 }}>Isi formulir berikut, lalu lanjutkan konsultasi melalui WhatsApp. Tidak ada kewajiban untuk langsung menggunakan layanan kami.</p></div>
           <InquiryForm />
+        </div>
+      </section>
+
+      <section className="container section partnership-inquiry-section" id="partnership-inquiry">
+        <div className="partnership-inquiry-grid">
+          <div className="partnership-inquiry-copy">
+            <span className="eyebrow">Portfolio Partnership / Pendaftaran</span>
+            <h2 className="section-title">Ceritakan proyek yang ingin Anda bangun.</h2>
+            <p className="section-copy">Program ini ditujukan untuk 10 proyek terpilih. Artiq akan meninjau kebutuhan dan menentukan penawaran berdasarkan ruang lingkup serta kelayakan proyek.</p>
+            <ul>
+              <li>Diskon hingga 70%, berdasarkan hasil evaluasi.</li>
+              <li>Ruang lingkup dan biaya disepakati sebelum pengerjaan.</li>
+              <li>Garansi 30 hari setelah serah terima resmi.</li>
+            </ul>
+          </div>
+          <PortfolioPartnershipForm />
         </div>
       </section>
     </main>
