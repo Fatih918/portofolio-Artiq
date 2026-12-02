@@ -11,14 +11,14 @@ export function SiteFooter() {
           <p className="footer-tagline">Solusi digital,<br />dibuat dengan tujuan.</p>
         </div>
         <div className="footer-col">
-          <h4>Jelajahi</h4>
+          <h3>Jelajahi</h3>
           <Link href="/work">Portofolio</Link>
           <Link href="/#services">Layanan</Link>
           <Link href="/#process">Proses pengerjaan</Link>
           <Link href="/#about">Tentang Artiq</Link>
         </div>
         <div className="footer-col">
-          <h4>Mulai konsultasi</h4>
+          <h3>Mulai konsultasi</h3>
           <Link href="/#contact">Konsultasi proyek <ArrowUpRight size={13} /></Link>
           <Link href="/#contact">Formulir konsultasi ↗</Link>
           <span className="muted" style={{ display: "block", marginTop: 14, fontSize: 12 }}>Tautan media sosial akan ditambahkan</span>

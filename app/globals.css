@@ -841,7 +841,7 @@ button, input, textarea, select {
   letter-spacing: -.04em;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   color: var(--muted);
   font: 10px var(--font-mono);
   letter-spacing: .025em;
