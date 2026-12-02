@@ -43,7 +43,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
     title: "Artiq — Solusi Digital untuk Bisnis Anda",
     description:
       "Website dan solusi digital yang membantu bisnis Indonesia berkembang.",
