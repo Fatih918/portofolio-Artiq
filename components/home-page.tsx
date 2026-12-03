@@ -8,6 +8,7 @@ import { ProductFeatureStack } from "@/components/product-feature-stack";
 import { ProjectPreviewList } from "@/components/project-preview";
 import { PortfolioPartnershipBanner } from "@/components/portfolio-partnership-banner";
 import { PortfolioPartnershipForm } from "@/components/portfolio-partnership-form";
+import { ServicePricing } from "@/components/service-pricing";
 
 const services = [
   ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
@@ -119,8 +120,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <ServicePricing />
+
       <section className="container section" id="approach">
-        <Reveal><div className="section-heading"><div><span className="eyebrow">03 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
+        <Reveal><div className="section-heading"><div><span className="eyebrow">04 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
         <div className="approach-grid">
           {principles.map(([number, title, description]) => <article className="approach-item" key={number}><span className="approach-index">Prinsip</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
         </div>
@@ -130,7 +133,7 @@ export function HomePage() {
         <Reveal>
           <div className="warranty-panel">
             <div className="warranty-main">
-              <span className="eyebrow">04 / Komitmen setelah serah terima</span>
+              <span className="eyebrow">05 / Komitmen setelah serah terima</span>
               <h2 className="warranty-title display">Kami tetap bertanggung jawab setelah website diserahkan.</h2>
               <p className="warranty-description">Setiap website yang dibuat Artiq dilengkapi garansi 30 hari. Kami siap membantu memperbaiki kendala implementasi dan menangani revisi minor yang wajar sesuai ruang lingkup proyek.</p>
               <a className="button button-primary" href="#faq">Lihat cakupan garansi <ArrowUpRight size={15} /></a>
@@ -150,19 +153,19 @@ export function HomePage() {
       </section>
 
       <section className="container section" id="process">
-        <Reveal><div className="section-heading"><div><span className="eyebrow">05 / Alur pengerjaan</span><h2 className="section-title">Dari ide menjadi solusi digital.</h2></div><p className="section-copy">Proses yang transparan membantu menyamakan ekspektasi dan memastikan setiap tahap memiliki tujuan yang jelas.</p></div></Reveal>
+        <Reveal><div className="section-heading"><div><span className="eyebrow">06 / Alur pengerjaan</span><h2 className="section-title">Dari ide menjadi solusi digital.</h2></div><p className="section-copy">Proses yang transparan membantu menyamakan ekspektasi dan memastikan setiap tahap memiliki tujuan yang jelas.</p></div></Reveal>
         <div className="process-list">{steps.map(([number, title, description]) => <article className="process-item" key={number}><span>{number} / Tahap</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
 
       <section className="container section" id="about">
         <div className="about-grid">
           <Reveal><div className="about-art"><span className="eyebrow">Tentang studio</span><div className="about-art-mark"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M80 8 151 145H9L80 8Z" stroke="currentColor" strokeWidth="3"/><path d="M51 105h58M62 80h36" stroke="currentColor" strokeWidth="3"/><path d="m80 8 30 56" stroke="currentColor" strokeWidth="3"/></svg></div><span className="preview-top">ARTIQ / STUDIO DIGITAL</span></div></Reveal>
-          <Reveal delay={0.08}><div className="about-copy"><span className="eyebrow">06 / Tentang Artiq</span><h2>Desain yang matang. Pengembangan yang tepat. Hasil yang jelas.</h2><p>Artiq adalah studio digital independen yang berfokus pada pembuatan website dan aplikasi web sesuai kebutuhan nyata. Kami memadukan desain dan pengembangan untuk membantu bisnis menyampaikan informasi dengan jelas, melayani pelanggan dengan lebih baik, dan meningkatkan efisiensi kerja.</p><p>Setiap proyek dimulai dengan memahami masalah. Solusinya harus menyesuaikan kebutuhan bisnis, bukan sebaliknya.</p></div></Reveal>
+          <Reveal delay={0.08}><div className="about-copy"><span className="eyebrow">07 / Tentang Artiq</span><h2>Desain yang matang. Pengembangan yang tepat. Hasil yang jelas.</h2><p>Artiq adalah studio digital independen yang berfokus pada pembuatan website dan aplikasi web sesuai kebutuhan nyata. Kami memadukan desain dan pengembangan untuk membantu bisnis menyampaikan informasi dengan jelas, melayani pelanggan dengan lebih baik, dan meningkatkan efisiensi kerja.</p><p>Setiap proyek dimulai dengan memahami masalah. Solusinya harus menyesuaikan kebutuhan bisnis, bukan sebaliknya.</p></div></Reveal>
         </div>
       </section>
 
       <section className="container section" id="faq">
-        <Reveal><div className="section-heading"><div><span className="eyebrow">07 / Pertanyaan umum</span><h2 className="section-title">Hal yang perlu Anda ketahui.</h2></div><p className="section-copy">Masih ada pertanyaan? Hubungi kami dan ceritakan kebutuhan Anda.</p></div></Reveal>
+        <Reveal><div className="section-heading"><div><span className="eyebrow">08 / Pertanyaan umum</span><h2 className="section-title">Hal yang perlu Anda ketahui.</h2></div><p className="section-copy">Masih ada pertanyaan? Hubungi kami dan ceritakan kebutuhan Anda.</p></div></Reveal>
         <div className="faq-list">{faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<Plus size={18} /></summary><p>{answer}</p></details>)}</div>
       </section>
 
