@@ -8,6 +8,7 @@ import { ProductFeatureStack } from "@/components/product-feature-stack";
 import { ProjectPreviewList } from "@/components/project-preview";
 import { PortfolioPartnershipBanner } from "@/components/portfolio-partnership-banner";
 import { PortfolioPartnershipForm } from "@/components/portfolio-partnership-form";
+import { ServicePricing } from "@/components/service-pricing";
 
 const services = [
   ["01", "Halaman Promosi", "Halaman promosi yang dirancang untuk menjelaskan penawaran dan mengarahkan pengunjung mengambil tindakan."],
@@ -118,6 +119,8 @@ export function HomePage() {
           />
         </div>
       </section>
+
+      <ServicePricing />
 
       <section className="container section" id="approach">
         <Reveal><div className="section-heading"><div><span className="eyebrow">03 / Cara kerja kami</span><h2 className="section-title">Bukan sekadar membuat website.</h2></div><p className="section-copy">Kami memperhatikan setiap detail agar website berguna, meyakinkan, dan siap mendukung perkembangan bisnis.</p></div></Reveal>
