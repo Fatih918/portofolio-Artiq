@@ -1,0 +1,143 @@
+.section {
+  padding-top: 112px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  min-height: 340px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.card:last-child {
+  border-right: 0;
+}
+
+.cardTop,
+.cardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font: 10px/1.5 var(--font-mono), monospace;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.card h3 {
+  margin: 0;
+  color: var(--heading);
+  font: 500 clamp(20px, 2vw, 27px)/1.08 var(--font-display), sans-serif;
+  letter-spacing: -.05em;
+}
+
+.description {
+  min-height: 88px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.priceBlock {
+  display: grid;
+  gap: 7px;
+}
+
+.priceBlock span {
+  color: var(--muted);
+  font: 10px var(--font-mono), monospace;
+}
+
+.priceBlock strong {
+  color: var(--heading);
+  font: 600 clamp(20px, 2vw, 26px)/1.1 var(--font-display), sans-serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.cardBottom {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cardBottom a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cardBottom a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.note {
+  max-width: 850px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:nth-child(2) {
+    border-right: 0;
+  }
+
+  .card:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding-top: 76px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 280px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 22px;
+  }
+
+  .card:last-child {
+    border-bottom: 0;
+  }
+
+  .card:nth-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .description {
+    min-height: 0;
+  }
+}
